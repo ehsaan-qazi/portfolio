@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initSmoothScroll();
-  initChatButton();
   initHeaderTheme();
   initProjectGallery();
 });
@@ -68,23 +67,13 @@ function initMobileMenu() {
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      if (window.innerWidth > 768 && mobileNavOverlay.classList.contains('open')) {
+      if (window.innerWidth > 900 && mobileNavOverlay.classList.contains('open')) {
         closeMobileNav();
       }
     }, 100);
   });
 }
 
-
-function initChatButton() {
-  const chatButton = document.querySelector('.footer__chat-button');
-
-  if (!chatButton) return;
-
-  chatButton.addEventListener('click', () => {
-    window.location.href = 'contact.html';
-  });
-}
 
 function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {

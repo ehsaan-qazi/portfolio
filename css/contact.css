@@ -295,48 +295,14 @@ body {
     font-size: 15px;
 }
 
-/* File Upload */
-.contact-upload {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-    flex-wrap: wrap;
-}
-
-.contact-upload-wrapper {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    cursor: pointer;
-    color: var(--color-text);
-    transition: color var(--duration-fast) var(--ease-out);
-}
-
-.contact-upload-wrapper:hover {
-    color: var(--color-accent);
-}
-
-.contact-upload-desc {
-    font-size: clamp(20px, 2.5vw, 30px);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-.contact-upload-hidden {
+/* Honeypot (visually hidden, still submitted to the API) */
+.contact-hp {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 200px;
-    height: 100%;
-    opacity: 0;
-    cursor: pointer;
-}
-
-.contact-upload-filename {
-    font-size: 14px;
-    color: var(--color-accent);
-    font-weight: 500;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
 }
 
 /* ==========================================================================
@@ -370,6 +336,10 @@ body {
 
 .input-content:focus {
     border-color: var(--color-accent);
+}
+
+.input-content.is-invalid {
+    border-color: #F87171;
 }
 
 .input-label {
@@ -455,6 +425,91 @@ body {
     transform: translateX(10px);
 }
 
+.contact-cta:disabled {
+    cursor: wait;
+}
+
+.contact-cta:disabled::before {
+    left: -100%;
+}
+
+.contact-cta.is-loading .contact-cta-text {
+    opacity: 0.7;
+}
+
+/* Submission status */
+.contact-status:empty {
+    display: none;
+}
+
+.contact-status__box {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.contact-status__text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+}
+
+.contact-status__text a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.contact-status__box--success {
+    border-color: rgba(22, 163, 74, 0.35);
+    background-color: rgba(22, 163, 74, 0.07);
+}
+
+.contact-status__box--success .contact-status__text {
+    color: #166534;
+}
+
+.contact-status__box--error {
+    border-color: rgba(220, 38, 38, 0.3);
+    background-color: rgba(220, 38, 38, 0.05);
+}
+
+.contact-status__box--error .contact-status__text {
+    color: #B91C1C;
+}
+
+.contact-status__box--loading {
+    border-color: rgba(110, 67, 251, 0.35);
+    background-color: rgba(110, 67, 251, 0.06);
+}
+
+.contact-status__box--loading .contact-status__text {
+    color: #4C1D95;
+}
+
+.contact-status__box--loading::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    margin-top: 3px;
+    flex-shrink: 0;
+    border: 2px solid rgba(76, 29, 149, 0.2);
+    border-top-color: #4C1D95;
+    border-radius: 50%;
+    animation: contactSpin 0.8s linear infinite;
+}
+
+@keyframes contactSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 /* ==========================================================================
    Footer
    ========================================================================== */
@@ -521,10 +576,6 @@ body {
 
     .contact-radio-size {
         font-size: 14px;
-    }
-
-    .contact-upload-desc {
-        font-size: 20px;
     }
 
     .contact-inputs {

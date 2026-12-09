@@ -1540,52 +1540,22 @@ button.project-card__link:hover {
   border-top: 1px solid var(--color-border);
 }
 
-.footer__chat-button {
-  position: fixed;
-  bottom: var(--space-6);
-  right: var(--space-6);
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  color: #ffffff;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 8px 32px rgba(110, 67, 251, 0.4);
-  transition: all var(--duration-base) var (--ease-out);
-  z-index: 999;
-}
-
-.footer__chat-button:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(110, 67, 251, 0.5);
-  background: var(--color-accent-hover);
-}
-
-.footer__chat-button svg,
-.footer__chat-button img {
-  width: 35px;
-  height: 36px;
-  object-fit: contain;
-}
-
 /* Responsive */
-@media (max-width: 768px) {
-  .header__nav {
+@media (max-width: 900px) {
+  .header:has(.header__hamburger) .header__nav {
     display: none;
   }
 
-  .header__hamburger {
+  .header:has(.header__hamburger) .header__hamburger {
     display: flex;
   }
 
-  .header__contact-link {
+  .header:has(.header__hamburger) .header__contact-link {
     display: none;
   }
+}
 
+@media (max-width: 768px) {
   .hero {
     min-height: 80vh;
   }
@@ -1614,18 +1584,6 @@ button.project-card__link:hover {
 
   .footer__social-grid {
     max-width: 250px;
-  }
-
-  .footer__chat-button {
-    width: 56px;
-    height: 56px;
-    bottom: var(--space-5);
-    right: var (--space-5);
-  }
-
-  .footer__chat-button svg {
-    width: 24px;
-    height: 24px;
   }
 }
 
