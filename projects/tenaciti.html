@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tenaciti Case Study | Ehsaan Qazi</title>
+  <meta name="description"
+    content="Case study of Tenaciti — an AI-assisted academic study companion SaaS built with React, Vite, FastAPI, PostgreSQL, SQLAlchemy, Supabase, Cloudflare R2, and Groq.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:ital,wght@0,500;0,600;0,800;1,500;1,600;1,800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/case-study.css">
+  <link rel="stylesheet" href="../css/tenaciti-demo.css">
+</head>
+
+<body>
+  <header class="header">
+    <div class="header__container">
+      <a href="../index.html" class="header__brand">
+        <img src="../assets/images/EQ-logo.png" alt="EQ Logo" class="header__logo" onerror="this.style.display='none'">
+        <span>Ehsaan Qazi</span>
+      </a>
+
+      <nav class="header__nav" aria-label="Main navigation">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#experience">Achievements</a>
+        <a href="../index.html#education">Education</a>
+        <a href="../index.html#certificates">Certificates</a>
+      </nav>
+
+      <button class="header__hamburger" aria-label="Toggle mobile navigation" aria-expanded="false">
+        <span class="header__hamburger-line"></span>
+        <span class="header__hamburger-line"></span>
+        <span class="header__hamburger-line"></span>
+      </button>
+
+      <nav class="header__contact-link">
+        <a href="../contact.html">Contact Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-nav-overlay" aria-hidden="true">
+    <div class="mobile-nav-sidebar">
+      <button class="mobile-nav-close-button" aria-label="Close navigation">&times;</button>
+      <nav class="mobile-nav-links" aria-label="Mobile navigation">
+        <a href="../index.html#about" class="mobile-nav-link">About</a>
+        <a href="../index.html#projects" class="mobile-nav-link">Projects</a>
+        <a href="../index.html#skills" class="mobile-nav-link">Skills</a>
+        <a href="../index.html#experience" class="mobile-nav-link">Achievements</a>
+        <a href="../index.html#education" class="mobile-nav-link">Education</a>
+        <a href="../index.html#certificates" class="mobile-nav-link">Certificates</a>
+        <a href="../contact.html" class="mobile-nav-link mobile-nav-link--cta">Contact Me</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <section class="case-hero">
+      <div class="case-hero__container">
+        <div>
+          <a href="../index.html#projects" class="case-hero__back">← Back to Featured Projects</a>
+          <div><span class="case-hero__badge">01 · Flagship SaaS Case Study</span></div>
+          <h1 class="case-hero__title">Tenaciti</h1>
+          <p class="case-hero__subtitle">
+            An AI-assisted study companion that turns unstructured course syllabi and study materials into structured academic roadmaps, confidence-tracked topics, self-assessments, and connected markdown knowledge graphs.
+          </p>
+          <div class="project-card__tags">
+            <span class="project-card__tag">React 19</span>
+            <span class="project-card__tag">Vite</span>
+            <span class="project-card__tag">FastAPI</span>
+            <span class="project-card__tag">PostgreSQL</span>
+            <span class="project-card__tag">SQLAlchemy</span>
+            <span class="project-card__tag">Supabase</span>
+            <span class="project-card__tag">Cloudflare R2</span>
+            <span class="project-card__tag">Groq</span>
+          </div>
+          <div class="case-hero__actions">
+            <a href="https://tenaciti.app" class="project-card__link" target="_blank" rel="noopener noreferrer">Visit Website</a>
+            <a href="https://my.tenaciti.app" class="project-card__link project-card__link--secondary" target="_blank" rel="noopener noreferrer">Open Web App</a>
+            <a href="https://github.com/ehsaan-qazi/tenaciti" class="project-card__link project-card__link--secondary" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </div>
+        </div>
+
+        <div id="tenaciti-hero-demo"></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <div class="section-tag">Overview</div>
+        <h2 class="section-heading">Problem &amp; Engineering Scope</h2>
+
+        <div class="case-grid">
+          <article class="case-card">
+            <h3 class="case-card__title">The Problem</h3>
+            <p class="case-card__text">
+              University students manage syllabi, lecture PDFs, markdown notes, and exam weights across disconnected apps. Reviewing passively rarely reveals which topics are actually understood versus merely skimmed.
+            </p>
+          </article>
+
+          <article class="case-card">
+            <h3 class="case-card__title">The Solution</h3>
+            <p class="case-card__text">
+              Tenaciti extracts course structure directly from uploaded syllabi into trackable roadmaps, pairs every topic with confidence-rated self-assessments, and connects study notes via bi-directional <code>[[wikilinks]]</code> inside an interactive 2D knowledge graph.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-island">
+      <div class="container">
+        <div class="section-tag">System Design</div>
+        <h2 class="section-heading">Architecture &amp; Stack</h2>
+
+        <div class="case-architecture">
+          <div class="case-arch-node">
+            <div class="case-arch-node__layer">Frontend</div>
+            <div class="case-arch-node__tech">React 19 + Vite</div>
+            <p class="case-arch-node__desc">
+              React Router navigation, drag-and-drop study workflows via <code>@dnd-kit</code>, custom markdown editor/preview, and 2D graph visualization with <code>react-force-graph-2d</code>.
+            </p>
+          </div>
+
+          <div class="case-arch-node">
+            <div class="case-arch-node__layer">Backend &amp; ORM</div>
+            <div class="case-arch-node__tech">FastAPI + SQLAlchemy 2.0</div>
+            <p class="case-arch-node__desc">
+              Async Python API with Alembic database migrations, tier-gated Free/Pro limits enforced at the API layer, and background AI job polling.
+            </p>
+          </div>
+
+          <div class="case-arch-node">
+            <div class="case-arch-node__layer">Data, Auth &amp; Storage</div>
+            <div class="case-arch-node__tech">Supabase + Cloudflare R2</div>
+            <p class="case-arch-node__desc">
+              PostgreSQL persistence on Supabase, hybrid Google OAuth (Supabase Auth) + custom JWT authentication, Supabase Realtime, and Cloudflare R2 for uploaded files.
+            </p>
+          </div>
+
+          <div class="case-arch-node">
+            <div class="case-arch-node__layer">AI &amp; Billing</div>
+            <div class="case-arch-node__tech">Groq + LemonSqueezy</div>
+            <p class="case-arch-node__desc">
+              Asynchronous Groq-powered syllabus parsing and study extraction paired with LemonSqueezy subscription handling.
+            </p>
+          </div>
+        </div>
+
+        <div class="case-gallery-grid">
+          <figure class="case-gallery-item">
+            <img src="../assets/images/tenaciti_homepage.png" alt="Tenaciti public landing page" loading="lazy">
+            <figcaption>Public landing page (<code>tenaciti.app</code>) featuring the interactive AI product simulation.</figcaption>
+          </figure>
+          <figure class="case-gallery-item">
+            <img src="../assets/images/tenaciti-app.png" alt="Tenaciti web app dashboard" loading="lazy">
+            <figcaption>Authenticated web app (<code>my.tenaciti.app</code>) — dashboard with semester overview, topic coverage, and study planner.</figcaption>
+          </figure>
+          <figure class="case-gallery-item">
+            <img src="../assets/images/tenaciti.png" alt="Tenaciti course workspace" loading="lazy">
+            <figcaption>Course workspace showing uploaded documents, extracted roadmap, and topic confidence tracking.</figcaption>
+          </figure>
+          <figure class="case-gallery-item">
+            <img src="../assets/images/tenaciti_dashboard.png" alt="Tenaciti workspace dashboard overview" loading="lazy">
+            <figcaption>Dashboard with active semester courses, uploaded documents, and Pro plan status.</figcaption>
+          </figure>
+          <figure class="case-gallery-item">
+            <img src="../assets/images/tenaciti_dashboard_2.png" alt="Tenaciti topic coverage bars and activity heatmap" loading="lazy">
+            <figcaption>Course progress coverage bars, study activity heatmap, and semester course cards.</figcaption>
+          </figure>
+          <figure class="case-gallery-item">
+            <img src="../assets/images/tenaciti_notes.png" alt="Tenaciti markdown notes with wikilinks and graph toggle" loading="lazy">
+            <figcaption>Smart markdown notes with <code>[[wikilink]]</code> connections, quick capture, timeline, and graph view.</figcaption>
+          </figure>
+          <figure class="case-gallery-item">
+            <img src="../assets/images/tenaciti_assessment.png" alt="Tenaciti self-assessment reflection and timeliness analytics" loading="lazy">
+            <figcaption>Self-assessment tracker monitoring confidence gaps, estimation accuracy, and submission quality.</figcaption>
+          </figure>
+          <figure class="case-gallery-item">
+            <img src="../assets/images/tenaciti_gpa_calc.png" alt="Tenaciti HEC 4.0 SGPA and CGPA calculator" loading="lazy">
+            <figcaption>Built-in HEC 4.0 SGPA, CGPA, and internal marks calculator synced with saved semester courses.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <div class="section-tag">Key Engineering</div>
+        <h2 class="section-heading">Core Technical Highlights</h2>
+
+        <div class="case-grid">
+          <article class="case-card">
+            <h3 class="case-card__title">Asynchronous AI Extraction Pipeline</h3>
+            <ul class="case-card__list">
+              <li>Offloads syllabus PDF parsing and roadmap extraction to background tasks with client polling so UI interactions remain non-blocking.</li>
+              <li>Stores uploaded academic documents in Cloudflare R2 while persisting structured courses, deadlines, weights, and topics in PostgreSQL.</li>
+            </ul>
+          </article>
+
+          <article class="case-card">
+            <h3 class="case-card__title">Knowledge Graph &amp; Self-Assessment Loop</h3>
+            <ul class="case-card__list">
+              <li>Parses markdown <code>[[Note Title]]</code> wikilinks to auto-maintain bi-directional connections rendered via <code>react-force-graph-2d</code>.</li>
+              <li>Implements a structured Submit → Rate → Reflect → Analyze Gaps loop for active recall tracking across semesters.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="footer">
+    <div class="container">
+      <div class="footer__content">
+        <div class="footer__contact">
+          <h3 class="footer__contact-title">Say Hello</h3>
+          <a href="mailto:ehsaanbusinesshandle@gmail.com" class="footer__contact-email"
+            aria-label="Send email to Ehsaan Qazi">ehsaanbusinesshandle@gmail.com</a>
+          <p class="footer__contact-location">COMSATS University Islamabad, Islamabad</p>
+        </div>
+
+        <div class="footer__social">
+          <h3 class="footer__social-title">Social Links</h3>
+          <div class="footer__social-grid">
+            <a href="https://github.com/ehsaan-qazi" class="footer__social-link" target="_blank"
+              rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/ehsaanqazi" class="footer__social-link" target="_blank"
+              rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://www.instagram.com/ehsaan.qazi" class="footer__social-link" target="_blank"
+              rel="noopener noreferrer">Instagram</a>
+            <a href="https://x.com/M_Ehsaan_Qazi?t=UxXOMEwcxeZFG60n8D8t3A&s=09" class="footer__social-link"
+              target="_blank" rel="noopener noreferrer">X/Twitter</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer__copyright">© 2026 Ehsaan Qazi. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <script src="../js/scroll.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/interactions.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/tenaciti-demo.js"></script>
+</body>
+
+</html>

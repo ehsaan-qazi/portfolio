@@ -11,7 +11,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initThemeSwitcher();
     initHeaderTransition();
-    initPageIntro();
+    if (document.querySelector('.hero')) {
+        initPageIntro();
+    }
     initStaggerAnimations();
     initHoverAnimations();
     initSectionReveals();
@@ -27,7 +29,7 @@ function makeContentVisible() {
 }
 
 function initThemeSwitcher() {
-    const hero = document.querySelector('.hero');
+    const hero = document.querySelector('.hero, .case-hero');
     const header = document.querySelector('.header');
     if (!hero) return;
 
@@ -70,65 +72,65 @@ function initPageIntro() {
         duration: 0.6,
         ease: 'power3.out'
     })
-    .from('.hero__tag', {
-        y: 20,
-        opacity: 0,
-        duration: 0.5,
-        ease: 'power2.out'
-    }, '-=0.3')
-    .from('.hero__heading-line', {
-        y: 100,
-        opacity: 0,
-        stagger: 0.1,
-        duration: 0.8,
-        ease: 'power3.out'
-    }, '-=0.2')
-    // Profile picture animation - scale in with bounce
-    .to('.profile', {
-        scale: 1,
-        opacity: 1,
-        duration: 0.8,
-        ease: 'back.out(1.7)',
-        clearProps: 'transform,opacity'
-    }, '-=0.4')
-    // Profile name slides up
-    .to('.profile_name', {
-        y: 0,
-        opacity: 1,
-        duration: 0.5,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity'
-    }, '-=0.5')
-    // Profile tagline slides up
-    .to('.profile_tag_line', {
-        y: 0,
-        opacity: 1,
-        duration: 0.5,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity'
-    }, '-=0.4')
-    // Profile skills stagger with bounce
-    .to('.profile_skill', {
-        scale: 1,
-        opacity: 1,
-        stagger: 0.08,
-        duration: 0.4,
-        ease: 'back.out(1.5)',
-        clearProps: 'transform,opacity'
-    }, '-=0.3')
-    .from('.hero__description', {
-        y: 24,
-        opacity: 0,
-        duration: 0.6,
-        ease: 'power2.out'
-    }, '-=0.2')
-    .from('.hero__intersection-cta-wrapper', {
-        y: 20,
-        opacity: 0,
-        scale: 0.95,
-        duration: 0.5,
-        ease: 'back.out(1.7)'
-    }, '-=0.3');
+        .from('.hero__tag', {
+            y: 20,
+            opacity: 0,
+            duration: 0.5,
+            ease: 'power2.out'
+        }, '-=0.3')
+        .from('.hero__heading-line', {
+            y: 100,
+            opacity: 0,
+            stagger: 0.1,
+            duration: 0.8,
+            ease: 'power3.out'
+        }, '-=0.2')
+        // Profile picture animation - scale in with bounce
+        .to('.profile', {
+            scale: 1,
+            opacity: 1,
+            duration: 0.8,
+            ease: 'back.out(1.7)',
+            clearProps: 'transform,opacity'
+        }, '-=0.4')
+        // Profile name slides up
+        .to('.profile_name', {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity'
+        }, '-=0.5')
+        // Profile tagline slides up
+        .to('.profile_tag_line', {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity'
+        }, '-=0.4')
+        // Profile skills stagger with bounce
+        .to('.profile_skill', {
+            scale: 1,
+            opacity: 1,
+            stagger: 0.08,
+            duration: 0.4,
+            ease: 'back.out(1.5)',
+            clearProps: 'transform,opacity'
+        }, '-=0.3')
+        .from('.hero__description', {
+            y: 24,
+            opacity: 0,
+            duration: 0.6,
+            ease: 'power2.out'
+        }, '-=0.2')
+        .from('.hero__intersection-cta-wrapper', {
+            y: 20,
+            opacity: 0,
+            scale: 0.95,
+            duration: 0.5,
+            ease: 'back.out(1.7)'
+        }, '-=0.3');
 }
 
 

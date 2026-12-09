@@ -1,0 +1,350 @@
+{
+  "profile": {
+    "name": "Mohammad Ehsaan ur Rehman Qazi",
+    "displayName": "Ehsaan Qazi",
+    "tagline": "Software Engineering Student",
+    "positioning": "Software Engineering | Full-Stack Development | AI-Powered Applications",
+    "email": "ehsaanbusinesshandle@gmail.com",
+    "location": "COMSATS University Islamabad, Islamabad, Pakistan",
+    "bio": "Software Engineering student at COMSATS University Islamabad building full-stack SaaS platforms, AI-powered applications, multi-agent mobile experiences, algorithmic routing tools, and desktop inventory software.",
+    "heroSkills": [
+      "Python",
+      "React",
+      "FastAPI",
+      "PostgreSQL",
+      "AI Integration"
+    ],
+    "socials": {
+      "github": "https://github.com/ehsaan-qazi",
+      "linkedin": "https://www.linkedin.com/in/ehsaanqazi",
+      "instagram": "https://www.instagram.com/ehsaan.qazi",
+      "twitter": "https://x.com/M_Ehsaan_Qazi?t=UxXOMEwcxeZFG60n8D8t3A&s=09"
+    }
+  },
+  "projects": [
+    {
+      "id": "tenaciti",
+      "order": "01",
+      "badge": "Flagship Project",
+      "subtitle": "AI-Assisted Study Companion · SaaS",
+      "title": "Tenaciti",
+      "summary": "An AI-powered academic management platform that transforms course syllabi and study materials into structured roadmaps, topics, self-assessments, and connected knowledge graphs.",
+      "problem": "University students juggle scattered syllabi, PDFs, markdown notes, and exam deadlines without a unified system to track conceptual mastery or turn raw course outlines into actionable study roadmaps.",
+      "contribution": "Architected and built the full-stack SaaS platform: React 19 + Vite frontend with interactive 2D force-graph visualization and drag-and-drop roadmaps, FastAPI + async SQLAlchemy 2.0 backend with Alembic migrations, hybrid Supabase OAuth + JWT authentication, background AI syllabus extraction with Groq, Cloudflare R2 document storage, and tier-gated Pro features.",
+      "achievement": "Production multi-tenant SaaS featuring async document extraction pipelines, bi-directional wikilink knowledge graphs ([[Note Title]]), confidence-rated topic self-assessments, and live deployment across landing and app subdomains.",
+      "stack": [
+        "React",
+        "Vite",
+        "FastAPI",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "Supabase",
+        "Cloudflare R2",
+        "Groq"
+      ],
+      "links": {
+        "website": "https://tenaciti.app",
+        "app": "https://my.tenaciti.app",
+        "github": "https://github.com/ehsaan-qazi/tenaciti",
+        "caseStudy": "projects/tenaciti.html"
+      },
+      "images": [
+        {
+          "src": "assets/images/tenaciti_homepage.png",
+          "alt": "Tenaciti public homepage showcasing AI-assisted study companion"
+        },
+        {
+          "src": "assets/images/tenaciti_dashboard.png",
+          "alt": "Tenaciti dashboard with active courses, documents uploaded, and Pro plan summary"
+        },
+        {
+          "src": "assets/images/tenaciti_dashboard_2.png",
+          "alt": "Tenaciti dashboard topic coverage progress bars and activity heatmap"
+        },
+        {
+          "src": "assets/images/tenaciti_notes.png",
+          "alt": "Tenaciti smart markdown notes with wikilinks and graph view toggle"
+        },
+        {
+          "src": "assets/images/tenaciti_assessment.png",
+          "alt": "Tenaciti self-assessment quality, confidence gap, and timeliness analytics"
+        },
+        {
+          "src": "assets/images/tenaciti_gpa_calc.png",
+          "alt": "Tenaciti HEC 4.0 SGPA, CGPA, and internal marks calculator"
+        }
+      ]
+    },
+    {
+      "id": "enigma",
+      "order": "02",
+      "badge": "Hackathon Project · 4th Place",
+      "subtitle": "AI-Powered Viva Assessment Platform",
+      "title": "Enigma",
+      "summary": "An AI assessment platform that analyzes submitted academic work, extracts key concepts, generates personalized viva questions, conducts interactive voice-based assessments, and pinpoints knowledge gaps.",
+      "problem": "Traditional written submissions and generic question banks measure polished output rather than whether a student truly understands, can defend, and can apply the concepts in their own work.",
+      "contribution": "Co-engineered the modular architecture separating the Next.js / React / TypeScript web application and Route Handlers from an independent Python FastAPI AI service and Supabase persistence layer, built for adaptive follow-up questioning and concept-level gap reporting.",
+      "achievement": "Awarded 4th Place out of 40+ teams from 7+ universities at the Build with Google Hackathon (GDGoC COMSATS University Islamabad, CUI Tech Fest FA'26).",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Supabase",
+        "Python",
+        "FastAPI"
+      ],
+      "links": {
+        "website": "https://enigma-sigma-two.vercel.app/",
+        "github": "https://github.com/ehsaan-qazi/enigma",
+        "caseStudy": "projects/enigma.html"
+      },
+      "images": [
+        {
+          "src": "assets/images/enigma.png",
+          "alt": "Enigma AI-powered viva assessment platform interface"
+        }
+      ]
+    },
+    {
+      "id": "ustaadai",
+      "order": "03",
+      "badge": "Multi-Agent AI App",
+      "subtitle": "Multi-Agent AI Service Orchestration",
+      "title": "UstaadAI",
+      "summary": "A bilingual (English & Roman Urdu) mobile and web application powered by a five-agent Google ADK pipeline that interprets home-service problems, discovers nearby providers, ranks options, estimates PKR pricing, and handles bookings.",
+      "problem": "Finding trustworthy local technicians (mechanics, plumbers, electricians) in Islamabad relies heavily on word-of-mouth and manual directory browsing, with opaque pricing and zero conversational triage.",
+      "contribution": "Built the React Native (Expo) conversational UI and booking flow alongside a Dockerized FastAPI backend on Google Cloud Run orchestrating a 5-step Google ADK SequentialAgent (Intent, Discovery with Haversine distance & Google Maps Geocoding, Ranking, Pricing, and Responder agents) backed by Vertex AI Gemini 2.5 Flash and SQLite/SQLAlchemy.",
+      "achievement": "End-to-end 5-agent sequential orchestration with real Google Maps Places & Geocoding integration across 77+ seeded Islamabad service providers and multi-turn session tracking.",
+      "stack": [
+        "React Native",
+        "Expo",
+        "TypeScript",
+        "FastAPI",
+        "Google ADK",
+        "Gemini",
+        "Google Maps API"
+      ],
+      "links": {
+        "website": "https://ustaad-ai-ten.vercel.app/",
+        "github": "https://github.com/ehsaan-qazi/UstaadAi"
+      },
+      "images": [
+        {
+          "src": "assets/images/ustaadai.png",
+          "alt": "UstaadAI multi-agent service orchestration chat interface"
+        }
+      ]
+    },
+    {
+      "id": "unigo",
+      "order": "04",
+      "badge": "1,000+ Monthly Visitors",
+      "subtitle": "Islamabad Transport Finder",
+      "title": "UniGo",
+      "summary": "A real-world transport routing application helping students and commuters navigate Islamabad campuses and landmarks using Dijkstra's shortest-path algorithm, transfer-penalty modeling, and geographical distance calculations.",
+      "problem": "Commuters and university students in Islamabad lacked a straightforward way to find optimal multi-leg public transport routes and realistic travel-time estimates across stops and landmarks.",
+      "contribution": "Engineered the route-finding model and web interface combining graph shortest-path routing with transfer penalties, stop distance modeling, and REST API / Maps integration.",
+      "achievement": "Reached 1,000+ monthly visitors as a practical campus and city transit companion.",
+      "stack": [
+        "Python",
+        "Flask",
+        "PostgreSQL",
+        "REST APIs",
+        "Maps API"
+      ],
+      "links": {
+        "website": "https://ehsaan-qazi.github.io/UniGo-A-Transport-Finder/",
+        "github": "https://github.com/ehsaan-qazi/UniGo-A-Transport-Finder"
+      },
+      "images": [
+        {
+          "src": "assets/images/pic.png",
+          "alt": "UniGo Islamabad transport finder application interface"
+        }
+      ]
+    },
+    {
+      "id": "aquatrack",
+      "order": "05",
+      "badge": "Desktop Software",
+      "subtitle": "Desktop Inventory Management",
+      "title": "AquaTrack",
+      "summary": "A self-contained desktop inventory and transaction management application built with Electron and SQLite for fish market operations—covering customer ledgers, farmer records, purchases, sales, balances, and business reporting.",
+      "problem": "Local wholesale fish markets managed daily stock, farmer/customer credit balances, and multi-party transactions on paper ledgers prone to calculation errors and slow reconciliation.",
+      "contribution": "Designed and implemented the complete Electron desktop application, relational SQLite schema, CRUD workflows for customers/farmers/species/transactions, and automated financial summary reporting.",
+      "achievement": "Delivered an offline-first, self-contained desktop operations suite replacing manual market bookkeeping.",
+      "stack": [
+        "Electron",
+        "Node.js",
+        "SQLite",
+        "Bootstrap"
+      ],
+      "links": {
+        "github": "https://github.com/ehsaan-qazi/inventory-management-system-"
+      },
+      "images": [
+        {
+          "src": "assets/images/Dashboard.png",
+          "alt": "AquaTrack Dashboard"
+        },
+        {
+          "src": "assets/images/customers.png",
+          "alt": "AquaTrack Customers Management"
+        },
+        {
+          "src": "assets/images/Farmer.png",
+          "alt": "AquaTrack Farmer Records"
+        },
+        {
+          "src": "assets/images/fishes.png",
+          "alt": "AquaTrack Fish Inventory"
+        },
+        {
+          "src": "assets/images/report.png",
+          "alt": "AquaTrack Financial Reports"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": ["Python", "JavaScript", "TypeScript", "Java", "C++", "SQL"]
+    },
+    {
+      "category": "Frontend",
+      "items": ["React", "Next.js", "React Native", "Vite", "HTML", "CSS"]
+    },
+    {
+      "category": "Backend",
+      "items": ["FastAPI", "Flask", "Node.js", "Express.js", "REST APIs"]
+    },
+    {
+      "category": "Databases",
+      "items": ["PostgreSQL", "SQLite", "MySQL", "SQLAlchemy"]
+    },
+    {
+      "category": "AI & Integrations",
+      "items": ["Groq", "Gemini", "Google ADK", "Google Maps API"]
+    },
+    {
+      "category": "Cloud & Storage",
+      "items": ["Supabase", "Cloudflare R2", "Docker", "Google Cloud"]
+    },
+    {
+      "category": "Tools",
+      "items": ["Git", "GitHub", "VS Code", "Cursor", "Antigravity"]
+    }
+  ],
+  "experienceAndAchievements": [
+    {
+      "type": "Achievement",
+      "title": "Build with Google Hackathon — 4th Place (Team ENIGMA)",
+      "organization": "GDG on Campus COMSATS University Islamabad (CUI Tech Fest FA'26)",
+      "period": "November 2026",
+      "description": "Placed 4th among 40+ participating teams from 7+ universities with Enigma, an AI-powered voice viva assessment platform aligned with UN SDGs. Certificate ID: 2f39a16e-cd84-4258-99b9-3b233671f1df (issued 2026-11-17).",
+      "credential": "assets/certificates/build-with-google-hackathon.pdf"
+    },
+    {
+      "type": "Experience",
+      "title": "Ambassador for Bano Qabil Program",
+      "organization": "Alkhidmat Foundation, COMSATS University Islamabad",
+      "period": "Sep 2025 – Nov 2025",
+      "description": "Organized front-desk operations, managed participant flow, guided students enrolling in free IT courses under the Bano Qabil initiative, and coordinated on-campus event logistics. Recognized with a certificate of participation."
+    },
+    {
+      "type": "Activity",
+      "title": "Digital Youth Summit 2025 — Participant",
+      "organization": "Islamabad, Pakistan",
+      "period": "June 22, 2025",
+      "description": "Attended sessions and workshops on digital innovation, emerging tech ecosystems, and youth leadership."
+    }
+  ],
+  "education": [
+    {
+      "degree": "BS Software Engineering",
+      "institution": "COMSATS University Islamabad",
+      "period": "Sep 2024 – Present",
+      "description": "Pursuing Bachelor of Science in Software Engineering with focus on software architecture, data structures, algorithms, and full-stack AI systems."
+    },
+    {
+      "degree": "Intermediate in Computer Science (ICS)",
+      "institution": "Fazaia Inter College",
+      "period": "2022 – 2024",
+      "grade": "A+",
+      "description": "Completed intermediate studies with distinction in computer science, mathematics, and physics."
+    },
+    {
+      "degree": "Matriculation (Secondary School Certificate)",
+      "institution": "Unique Education System",
+      "period": "2020 – 2022",
+      "grade": "A+",
+      "description": "Completed secondary school studies in science with distinction."
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Artificial Intelligence Using Python",
+      "issuer": "DigiSkills.pk (Ignite & Virtual University)",
+      "date": "Jul 20, 2026",
+      "credentialId": "82PXTDMMK",
+      "verifyUrl": "https://digiskills.pk/verify",
+      "file": "assets/certificates/digiskills-ai-using-python.pdf"
+    },
+    {
+      "title": "Search Engine Optimization (SEO)",
+      "issuer": "DigiSkills.pk",
+      "date": "Nov 2025"
+    },
+    {
+      "title": "Google Prompting Essentials",
+      "issuer": "Google via Coursera",
+      "date": "Jun 16, 2025",
+      "verifyUrl": "https://coursera.org/verify/specialization/SX47AAUCINTC"
+    },
+    {
+      "title": "Introduction to Software Engineering",
+      "issuer": "IBM via Coursera",
+      "date": "Mar 12, 2025",
+      "verifyUrl": "https://coursera.org/verify/SYFWW4EEO7VL"
+    },
+    {
+      "title": "Introduction to HTML, CSS, & JavaScript",
+      "issuer": "IBM via Coursera",
+      "date": "May 27, 2025",
+      "verifyUrl": "https://coursera.org/verify/SEEHS6SUM1E7"
+    },
+    {
+      "title": "Getting Started with Git and GitHub",
+      "issuer": "IBM via Coursera",
+      "date": "May 20, 2025",
+      "verifyUrl": "https://coursera.org/verify/0W5BB366XGRF"
+    },
+    {
+      "title": "Work Smarter with Microsoft PowerPoint",
+      "issuer": "Microsoft via Coursera",
+      "date": "Feb 2, 2025",
+      "verifyUrl": "https://coursera.org/verify/KRC28GBYQ91A"
+    },
+    {
+      "title": "Programming for Everybody (Getting Started with Python)",
+      "issuer": "University of Michigan",
+      "date": "Jan 1, 2025",
+      "verifyUrl": "https://coursera.org/verify/SYFWW4EEO7VL"
+    }
+  ],
+  "services": [
+    {
+      "title": "Full-Stack & AI Applications",
+      "description": "Designing and shipping end-to-end web and mobile products powered by React, Next.js, FastAPI, PostgreSQL, and practical LLM/multi-agent pipelines."
+    },
+    {
+      "title": "Web & Desktop Engineering",
+      "description": "Building responsive web platforms and self-contained Electron desktop applications tailored to operational workflows and data reliability."
+    },
+    {
+      "title": "SEO (AEO + GEO)",
+      "description": "Technical search optimization combining classic SEO with Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO)."
+    }
+  ]
+}

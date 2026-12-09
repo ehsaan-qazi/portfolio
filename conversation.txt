@@ -1,0 +1,459 @@
+Portfolio audit
+The main issue is not simply that the portfolio needs more projects. Its current positioning no longer represents the level or direction of your software engineering work.
+
+The live website still presents you primarily as an Electron.js, React, Flask, and PostgreSQL developer. Its featured projects are AquaTrack, UniGo, and Tic-Tac-Toe. It does not showcase Tenaciti or Enigma, and the skills section does not reflect your more recent FastAPI, SQLAlchemy, Supabase, AI integration, and cloud-storage work. 
+Software Engineer Portfolio+1
+
+
+The Bano Qabil experience is also still marked September 2025–Present, which needs correcting to past experience. 
+Software Engineer Portfolio
+
+1. Detailed audit findings
+A. Content and positioning
+High priority
+ The homepage currently leads with:
+Reify Your Ideas — Engineering Scalable Solutions
+
+This sounds more like a software agency than a personal engineering portfolio.
+
+Your actual work now tells a more interesting story: you've built a study-management SaaS, AI-powered applications, a multi-agent mobile application, a transport routing platform, and a desktop inventory system.
+
+I recommend positioning the portfolio around:
+
+Software Engineering | Full-Stack Development | AI-Powered Applications
+
+A possible hero section:
+SOFTWARE ENGINEERING STUDENT
+Building Software That Solves Real Problems.
+I develop full-stack, AI-powered, web, mobile, and desktop applications using modern engineering tools and technologies.
+Python
+React
+FastAPI
+PostgreSQL
+AI Integration
+
+
+Explore Projects
+Download Resume
+
+Illustrative content direction, not a proposed final design.
+The important change is to communicate what you build instead of relying on generic descriptions of scalability and engineering.
+B. Projects: completely restructure this section
+Your current three featured projects are AquaTrack, UniGo, and Tic-Tac-Toe.
+
+I recommend five featured projects, ordered by relevance and engineering depth.
+
+
+
+
+
+
+
+
+
+
+01. Tenaciti
+Flagship project
+AI-Assisted Study Companion · SaaS
+
+An AI-powered academic management platform that transforms course materials into structured roadmaps, topics, assessments, and connected knowledge graphs.
+
+Stack: React, Vite, FastAPI, PostgreSQL, SQLAlchemy, Supabase, Cloudflare R2, Groq.
+
+GitHub · Website
+
+
+
+
+
+
+
+
+
+
+
+
+
+02. Enigma
+Hackathon project
+AI-Powered Viva Assessment Platform
+
+An AI assessment platform that analyzes submitted academic work, generates personalized viva questions, conducts voice-based assessments, and identifies knowledge gaps.
+
+Stack: Next.js, React, TypeScript, Supabase, Python, FastAPI.
+
+GitHub · Demo
+
+
+
+
+
+
+
+
+
+
+
+
+
+03. UstaadAI
+
+Multi-Agent AI Service Orchestration
+
+A mobile application powered by a five-agent pipeline for interpreting service requests, discovering providers, ranking options, and facilitating bookings.
+
+Stack: React Native, Expo, TypeScript, FastAPI, Google ADK, Gemini.
+
+
+
+
+
+
+
+
+
+
+
+
+
+04. UniGo
+1,000+ monthly visitors
+Islamabad Transport Finder
+
+A real-world transport routing application using Dijkstra's algorithm, transfer-penalty modeling, and geographical distance calculations.
+
+Stack: Python, Flask, PostgreSQL, REST APIs, Maps API.
+
+Live Website · GitHub
+
+
+
+
+
+
+
+
+
+
+
+
+
+05. AquaTrack
+
+Desktop Inventory Management
+
+A desktop inventory and transaction management application supporting customer records, purchases, sales, balances, and reporting.
+
+Stack: Electron, Node.js, SQLite.
+
+GitHub
+
+
+
+The images above are illustrative references. I recommend using actual screenshots from your applications in the finished portfolio.
+
+What happens to Tic-Tac-Toe?
+
+Remove it from Featured Projects. It is a fine beginner project, but it no longer represents your strongest work. Keep it in your GitHub repositories.
+
+An important improvement to project cards:
+
+Every serious project should have a consistent presentation:
+1. Project screenshot.
+2. Name and one-sentence description.
+3. Problem it solves.
+4. Your specific contribution.
+5. Technology stack.
+6. Live demo and source code.
+7. Notable engineering achievement.
+For Tenaciti and Enigma, I would go further and create dedicated case-study pages or expandable project details.
+
+This lets recruiters understand the engineering behind a product rather than merely seeing a list of technologies.
+C. Skills section
+Your current skills section is missing several technologies that appear in your recent work and resume. 
+
+I recommend these categories:
+Category	Recommended skills
+Languages	Python, JavaScript, TypeScript, Java, C++, SQL
+Frontend	React, Next.js, React Native, Vite, HTML, CSS
+Backend	FastAPI, Flask, Node.js, Express.js, REST APIs
+Databases	PostgreSQL, SQLite, MySQL, SQLAlchemy
+AI & Integrations	Groq, Gemini, Google ADK, Google Maps API
+Cloud & Storage	Supabase, Cloudflare R2, Docker, Google Cloud
+Tools	Git, GitHub, VS Code, Cursor, Antigravity
+
+A few recommendations:
+- Don't portray every technology as an expert-level skill.
+- Separate programming languages from frameworks.
+- Add technologies only when you have meaningful experience with them.
+- Move SEO/AEO/GEO into a separate professional expertise category rather than mixing it with software development skills.
+- Remove MERN Stack from the SEO keywords unless you can substantiate experience with the complete stack.
+D. Experience, achievements and certificates
+Your current website doesn't have a dedicated achievements section.
+
+I would introduce one between Projects and Education, with a layout for awards and milestones.
+Build with Google Hackathon
+Award
+
+4th Place
+Team Enigma
+
+GDG on Campus COMSATS University Islamabad
+
+November 11, 2026
+- 40+ participating teams
+- Teams from 7+ universities
+- Certificate of achievement
+Proposed award entry. Attach the certificate as a clickable credential.
+The official GDG event listing confirms the event organizer and November 11, 2026 date. It does not publish the team rankings. 
+Islamabad, Pakistan
+
+
+There is one discrepancy to resolve before publishing: your current message says fourth place, while an earlier detail you provided said fifth place. Use the rank printed on the certificate as the final source of truth. 
+
+Other updates:
+- Bano Qabil Ambassador: change Present to the actual end date.
+- Your resume says August 2025, while the website says September 2025. Standardize the correct dates.
+- Add the two newer certifications already present in your resume: Artificial Intelligence Using Python (DigiSkills, July 2026) and SEO (DigiSkills, November 2025).
+- Keep Digital Youth Summit 2025, but make it secondary to your more substantial achievements.
+E. Resume integration
+Your attached resume is more up-to-date than your portfolio, but it is also missing Enigma and the hackathon achievement.
+
+I would update the CV first, then use it as the basis for the portfolio's education, experience, and skills sections.
+
+A particularly important improvement: add a Download Resume button directly in the hero section.
+
+Also, the website and resume currently use different email addresses:
+- Portfolio: ehsaanbusinesshandle@gmail.com
+- Resume: ehsaanqazi27@gmail.com
+Choose the professional address you want recruiters to use and standardize it everywhere.
+
+2. Functional audit: two important problems
+These are not cosmetic issues. I inspected the actual source code.
+Contact form is not working
+Critical
+Your contact.html currently has a form, but its JavaScript submission handler does this:
+e.preventDefault();
+alert('Thank you for your message! I will get back to you soon.');
+this.reset();
+
+
+It does not send an email, submit to a server, or persist the message.
+
+The attachment handler only displays the selected filename. It doesn't upload or transmit the file.
+
+There is another bug: the displayed project-budget options don't match their underlying form values. For example, the first option displays Under $100 but submits Under $1K.
+
+Source files: contact.html · main.js
+Floating contact button
+The floating button isn't a chatbot. Its click handler simply redirects visitors to contact.html.
+
+Replace that behavior with an actual interactive assistant.
+
+3. The portfolio chatbot
+Recommended feature
+This is the feature I would prioritize after updating the actual portfolio content.
+
+I envision a floating button labelled Ask about my work.
+
+Portfolio Assistant
+
+Powered by AI · Ask me anything about Ehsaan's work
+
+Online
+
+
+Hello! I'm Ehsaan's portfolio assistant.
+
+I can tell you about his projects, technical experience, skills, and achievements.
+
+What is his most technically advanced project?
+
+
+Tenaciti is one of his most extensive projects. It combines React, FastAPI, PostgreSQL, asynchronous document processing, AI-based extraction, authentication, and a connected knowledge graph.
+Suggested answer based on project information.
+
+Try asking
+Tell me about Tenaciti
+
+What technologies does he use?
+
+Explain the Enigma project
+
+What is his experience with AI?
+
+Ask a question...
+
+
+
+
+
+Conceptual chatbot interface, not a connected live assistant.How I would build it
+The important architectural decision is to avoid putting the LLM API key in your frontend.
+
+Your portfolio currently uses GitHub Pages, which serves static files and does not provide server-side application execution. 
+GitHub Docs
+
+
+I recommend:
+Portfolio Frontend
+
+HTML · CSS · JavaScript
+
+
+Portfolio API
+
+Vercel Functions / Cloudflare Workers
+
+
+LLM Provider
+
+Groq / Gemini / OpenRouter
+
+
+Knowledge Base
+
+Your projects, skills, CV and achievements
+
+
+
+Proposed architecture.
+I would implement it as follows:
+
+1. Create a central knowledge base
+
+A structured portfolio-data.json containing:
+- Personal profile and education.
+- Technical skills.
+- Project descriptions, stacks, features and links.
+- Experience and achievements.
+- Certifications.
+- Resume information.
+This same data can power the project cards and feed the chatbot. That prevents the website and assistant from having conflicting information.
+
+2. Create a backend endpoint
+
+For example:
+
+POST /api/chat
+
+The backend receives a question, supplies the relevant knowledge to the LLM, and returns the answer.
+
+Start with a curated context rather than building an unnecessarily complex vector database. Your portfolio does not need a large RAG infrastructure.
+
+3. Add safeguards
+- Never expose API keys in frontend JavaScript.
+- Keep secrets in server-side environment variables.
+- Rate-limit requests.
+- Restrict the assistant to approved portfolio information.
+- Make it acknowledge when information is unavailable.
+- Limit conversation history and token usage.
+Groq's security guidance explicitly recommends server-side key management and warns against exposing keys in browser bundles. 
+GroqDocs
+
+
+Vercel Functions are one suitable option for hosting these server-side endpoints. 
+vercel.com+1
+
+
+4. Resend integration
+Your existing Tenaciti implementation already gives you a useful starting point.
+
+I would reuse the integration pattern from its email service, not expose or copy the secret into the portfolio's JavaScript.
+
+Create another endpoint:
+
+POST /api/contact
+
+Its workflow:
+1. Receive the form data.
+2. Validate the name, email, message and selected services.
+3. Sanitize the content.
+4. Send an email to your inbox through Resend.
+5. Set the visitor's email as the reply-to address.
+6. Return a proper success or error response.
+7. Display the result to the visitor without silently resetting failed submissions.
+API key handling: Create a separate Resend key with sending-only permissions, restricted to your verified sender domain. Resend supports these limited permissions. 
+Resend+1
+
+
+The existing Resend domain can be reused if it is already verified and suitable for this sender.
+
+I would also add basic spam protection, such as a honeypot or Cloudflare Turnstile.
+
+For the attachment feature, either implement an actual secure upload workflow or remove it for the initial release.
+
+5. Additional improvements I found
+These are smaller than the project and functionality changes, but worth addressing.
+Area	Finding	Action
+Open Graph	Image URL points to /images/ehsaan_opengraph_pic.png, but the image is stored under /assets/images/	Fix the image URL
+Twitter preview	References images/preview.png, which isn't present in the repository's image assets	Replace with a real image
+Meta description	Calls you an expert and describes an older stack	Rewrite using your current profile
+Keywords	Includes MERN Stack despite the listed stack not establishing MERN experience	Remove inaccurate keywords
+Twitter description	Contains spelling mistakes, including Optimizartion and E-commerence	Rewrite
+Sitemap	Last modified dates are January 19, 2026	Update after publishing
+Sitemap projects	Still lists Tic-Tac-Toe but does not represent your newer featured work	Update entries appropriately
+Resume	Not directly downloadable from homepage	Add a resume CTA
+
+The actual Open Graph image exists; the problem is the URL path. This is a particularly worthwhile fix because social sharing previews are part of your first impression.
+
+Source: index.html · sitemap.xml
+
+6. My recommended final portfolio structure
+I would not simply add more sections to the existing page. I would reorganize the information around what a recruiter or potential collaborator needs to understand.
+Proposed website structure
+1. Hero
+   
+   Clear introduction, primary technologies, GitHub/LinkedIn, Download Resume and Explore Projects.
+2. About Me
+   
+   Short introduction, engineering interests, education and career direction.
+3. Featured Projects
+   
+   Tenaciti, Enigma, UstaadAI, UniGo and AquaTrack.
+4. Technical Skills
+   
+   Categorized technologies instead of a long unstructured inventory.
+5. Experience & Achievements
+   
+   Bano Qabil, Build with Google award, and relevant extracurricular activities.
+6. Education & Certifications
+   
+   Current education, verified CGPA and professional credentials.
+7. Contact
+   
+   Working contact form, email, LinkedIn and GitHub.
+
+Floating Portfolio Assistant
+
+Persistent
+
+Available throughout the website without replacing the actual contact options.
+
+I would also de-emphasize the existing Services section. It can remain for freelance opportunities, but your selected engineering work should receive priority.
+7. Implementation roadmap
+I recommend doing this in the following order rather than attempting everything simultaneously.
+Phase	Work	Priority
+1	Update resume, project descriptions, dates and achievement details	Critical
+2	Rewrite hero, about, skills and featured projects	Critical
+3	Add project screenshots, case studies and resume download	High
+4	Make contact form work using Resend	High
+5	Implement portfolio chatbot and backend	High
+6	Fix SEO, metadata, social previews and sitemap	Medium
+7	Responsive testing, accessibility and performance checks	Medium
+
+Technology and hosting decisions
+My recommendation is to retain the existing:
+- HTML
+- CSS
+- JavaScript
+- GSAP animations
+There is no compelling reason to migrate the portfolio to React or Next.js just to implement these upgrades.
+
+Keep GitHub Pages for the static website and deploy a small independent backend for the two API endpoints. Alternatively, move the complete site to Vercel if you later want unified hosting.
+
+The central design decision: Make the portfolio a showcase of engineering work, not a catalogue of services and technologies.
+
+Tenaciti should become the centerpiece. Enigma should demonstrate your AI application development and collaborative hackathon work. UstaadAI, UniGo and AquaTrack should establish breadth through different engineering problems.
+
+The chatbot, contact form and achievement section should support that story rather than compete with it.
