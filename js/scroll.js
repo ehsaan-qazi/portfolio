@@ -10,7 +10,7 @@ class Lenis {
         this.animationFrame = null;
         this.isScrolling = false;
         this.isStopped = false;
-        this.targetScroll = 0;
+        this.targetScroll = window.scrollY;
         this.currentScroll = window.scrollY;
 
         if (this.options.smooth) {
@@ -27,9 +27,9 @@ class Lenis {
     }
 
     onWheel(e) {
-        if (this.isStopped) return;
-
-        this.targetScroll += e.deltaY;
+        if (this.isStopped || e.ctrlKey || e.target.closest('.chatbot, .td-scene-wrapper, .mobile-nav-overlay')) return;
+        if (e.cancelable) e.preventDefault();
+        this.targetScroll += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
         this.targetScroll = Math.max(0, Math.min(this.targetScroll, document.documentElement.scrollHeight - window.innerHeight));
 
         this.isScrolling = true;
@@ -70,14 +70,14 @@ class Lenis {
                 targetY = element.offsetTop;
             }
         } else if (target instanceof Element) {
-            targetY = target.offsetTop;
+            targetY = target.getBoundingClientRect().top + window.scrollY;
         }
 
         if (options.offset) {
             targetY += options.offset;
         }
 
-        this.targetScroll = targetY;
+        this.targetScroll = Math.max(0, Math.min(targetY, document.documentElement.scrollHeight - innerHeight));
         this.isScrolling = true;
     }
 
@@ -97,18 +97,10 @@ class Lenis {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     window.lenis = new Lenis({
         duration: 1.2,
         smooth: true
     });
 
-    if (typeof gsap !== 'undefined' && gsap.ticker) {
-        gsap.ticker.add((time) => {
-            if (window.lenis && !window.lenis.isStopped) {
-                window.lenis.update();
-            }
-        });
-
-        gsap.ticker.lagSmoothing(0);
-    }
 });

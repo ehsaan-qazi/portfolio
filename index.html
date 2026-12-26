@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ehsaan Qazi | Software Engineer Portfolio</title>
+  <link rel="canonical" href="https://ehsaan-qazi.github.io/portfolio/">
   <meta name="description"
   content="Ehsaan Qazi — Software Engineering student building full-stack SaaS platforms, AI-powered applications,
   multi-agent mobile tools, and desktop software with Python, FastAPI, React, Next.js, and PostgreSQL.">
@@ -43,12 +44,12 @@
 
 <body>
 
-  <header class="header">
+  <header class="header header--transparent">
     <div class="header__container">
-      <div class="header__brand">
-        <img src="assets/images/EQ-logo.png" alt="EQ Logo" class="header__logo" onerror="this.style.display='none'">
+      <a href="index.html" class="header__brand">
+        <img src="assets/images/EQ-Logo.png" alt="" class="header__logo" onerror="this.style.display='none'">
         <span>Ehsaan Qazi</span>
-      </div>
+      </a>
 
       <nav class="header__nav" aria-label="Main navigation">
         <a href="#about">About</a>
@@ -173,10 +174,7 @@
               <div class="project-card__label">01 · Flagship Project</div>
               <h3 class="project-card__title">Tenaciti</h3>
               <p class="project-card__subtitle">AI-Assisted Study Companion · SaaS</p>
-              <p class="project-card__description">
-                An AI-powered academic management platform that transforms course syllabi and study materials into
-                structured roadmaps, confidence-tracked topics, self-assessments, and connected <code>[[wikilink]]</code> knowledge graphs—backed by async Groq extraction, hybrid Supabase OAuth + JWT auth, and Cloudflare R2 storage.
-              </p>
+              <p class="project-card__description">I built Tenaciti to turn a course syllabus into a study plan. Students can link notes, assess their understanding and track progress across courses.</p>
               <div class="project-card__tags">
                 <span class="project-card__tag">React</span>
                 <span class="project-card__tag">Vite</span>
@@ -210,9 +208,7 @@
               <div class="project-card__label">02 · Hackathon Project · 4th Place</div>
               <h3 class="project-card__title">Enigma</h3>
               <p class="project-card__subtitle">AI-Powered Viva Assessment Platform</p>
-              <p class="project-card__description">
-                An AI assessment platform that analyzes submitted academic work, extracts core concepts, conducts interactive voice-based viva sessions, and pinpoints knowledge gaps. Placed 4th among 40+ teams from 7+ universities at Build with Google Hackathon.
-              </p>
+              <p class="project-card__description">My team built a voice exam that asks students to explain their own papers. Enigma adapts each follow-up to the answer and flags gaps in understanding.</p>
               <div class="project-card__tags">
                 <span class="project-card__tag">Next.js</span>
                 <span class="project-card__tag">React</span>
@@ -243,9 +239,7 @@
               <div class="project-card__label">03 · Multi-Agent AI</div>
               <h3 class="project-card__title">UstaadAI</h3>
               <p class="project-card__subtitle">Multi-Agent AI Service Orchestration</p>
-              <p class="project-card__description">
-                A bilingual (English &amp; Roman Urdu) mobile and web application powered by a 5-agent Google ADK SequentialAgent pipeline with Gemini 2.5 Flash and Haversine geocoding across 77+ seeded Islamabad service providers.
-              </p>
+              <p class="project-card__description">I built a bilingual booking app that helps people in Islamabad find local technicians. Five AI agents work together to interpret requests, rank providers and estimate prices.</p>
               <div class="project-card__tags">
                 <span class="project-card__tag">React Native</span>
                 <span class="project-card__tag">Expo</span>
@@ -276,9 +270,7 @@
               <div class="project-card__label">04 · 1,000+ Monthly Visitors</div>
               <h3 class="project-card__title">UniGo</h3>
               <p class="project-card__subtitle">Islamabad Transport Finder</p>
-              <p class="project-card__description">
-                A real-world transport routing application serving 1,000+ monthly visitors across Islamabad campuses and landmarks using Dijkstra's shortest-path algorithm, transfer-penalty modeling, and geographical distance calculations.
-              </p>
+              <p class="project-card__description">I built a route finder for commuters in Islamabad. It weighs distance and transfers to suggest practical routes between campuses and landmarks.</p>
               <div class="project-card__tags">
                 <span class="project-card__tag">Python</span>
                 <span class="project-card__tag">Flask</span>
@@ -308,9 +300,7 @@
               <div class="project-card__label">05 · Desktop Software</div>
               <h3 class="project-card__title">AquaTrack</h3>
               <p class="project-card__subtitle">Desktop Inventory Management</p>
-              <p class="project-card__description">
-                An offline-first Electron and SQLite desktop application engineered for wholesale fish market operations—managing customer records, farmer accounts, purchases, sales, balances, and automated financial reporting.
-              </p>
+              <p class="project-card__description">I built an offline desktop app for fish wholesalers to record purchases and sales, reconcile balances and generate reports.</p>
               <div class="project-card__tags">
                 <span class="project-card__tag">Electron</span>
                 <span class="project-card__tag">Node.js</span>
@@ -320,6 +310,10 @@
               <div class="project-card__links">
                 <button type="button" class="project-card__link" data-gallery="aquatrack"
                   aria-label="Open AquaTrack gallery and details">Gallery &amp; Details</button>
+                <a href="https://github.com/ehsaan-qazi/inventory-management-system-/releases/download/v3/Fish.Market.Inventory.Setup.3.0.0.exe"
+                  class="project-card__link project-card__link--secondary"
+                  aria-label="Download AquaTrack for Windows, version 3.0.0 (.exe, 86 MB)"
+                  title="Windows installer, version 3.0.0 (.exe, 86 MB)">Download (.exe)</a>
                 <a href="https://github.com/ehsaan-qazi/inventory-management-system-"
                   class="project-card__link project-card__link--secondary" target="_blank" rel="noopener noreferrer"
                   aria-label="View AquaTrack source code on GitHub">GitHub</a>
@@ -427,11 +421,10 @@
                 2026</p>
               <p class="timeline-description">
                 Placed 4th among 40+ participating teams from 7+ universities with Enigma, an AI-powered voice viva
-                assessment platform aligned with UN Sustainable Development Goals. Certificate ID:
-                2f39a16e-cd84-4258-99b9-3b233671f1df.
+                assessment platform aligned with UN Sustainable Development Goals.
               </p>
               <a href="assets/certificates/build-with-google-hackathon.pdf" class="timeline-link" target="_blank"
-                rel="noopener noreferrer" aria-label="View Build with Google Hackathon certificate PDF">View Certificate
+                rel="noopener noreferrer" aria-label="View Build with Google Hackathon certificate PDF">Participation certificate
                 →</a>
             </article>
 
@@ -502,10 +495,7 @@
             <div class="grid grid-3">
               <article class="certificate-card">
                 <div class="certificate-card__image">
-                  <div class="certificate-card__placeholder">
-                    <span class="certificate-card__placeholder-badge">DigiSkills.pk · DSTP 3.0</span>
-                    <span class="certificate-card__placeholder-title">Artificial Intelligence Using Python</span>
-                  </div>
+                  <img src="assets/certificates/digiskills-ai-using-python.webp" alt="DigiSkills training certificate for Artificial Intelligence Using Python" loading="lazy">
                 </div>
                 <div class="certificate-card__content">
                   <h3 class="certificate-card__title">Artificial Intelligence Using Python</h3>
@@ -519,16 +509,11 @@
 
               <article class="certificate-card">
                 <div class="certificate-card__image">
-                  <div class="certificate-card__placeholder">
-                    <span class="certificate-card__placeholder-badge">DigiSkills.pk</span>
-                    <span class="certificate-card__placeholder-title">Search Engine Optimization (SEO)</span>
-                  </div>
+                  <img class="course-icon" src="assets/images/seo.png" alt="" loading="lazy">
                 </div>
                 <div class="certificate-card__content">
                   <h3 class="certificate-card__title">Search Engine Optimization (SEO)</h3>
                   <p class="certificate-card__issuer">DigiSkills.pk • Nov 2025</p>
-                  <a href="https://digiskills.pk/verify" class="certificate-card__link" target="_blank"
-                    rel="noopener noreferrer" aria-label="Verify DigiSkills SEO credential">Verify on DigiSkills →</a>
                 </div>
               </article>
 
@@ -581,7 +566,7 @@
                 <div class="certificate-card__content">
                   <h3 class="certificate-card__title">Programming for Everybody (Getting Started with Python)</h3>
                   <p class="certificate-card__issuer">University of Michigan • Jan 1, 2025</p>
-                  <a href="https://coursera.org/verify/SYFWW4EEO7VL" class="certificate-card__link" target="_blank"
+                  <a href="https://coursera.org/verify/R5X26K7XDF3K" class="certificate-card__link" target="_blank"
                     rel="noopener noreferrer" aria-label="View Python programming credential on Coursera">View
                     Credential →</a>
                 </div>
@@ -688,9 +673,7 @@
 
 
     <!-- Project Gallery & Details Modal -->
-    <div class="gallery" id="gallery" role="dialog" aria-label="Project gallery and details" aria-modal="true"
-      aria-hidden="true">
-      <div class="gallery__backdrop"></div>
+    <dialog class="gallery" id="gallery" aria-labelledby="gallery-title">
       <button class="gallery__close" aria-label="Close gallery">&times;</button>
       <div class="gallery__container">
         <button class="gallery__nav gallery__nav--prev" aria-label="Previous image">
@@ -709,12 +692,12 @@
           </svg>
         </button>
       </div>
-      <div class="gallery__dots" id="gallery-dots"></div>
-      <div class="gallery__details" id="gallery-details" hidden></div>
       <div class="gallery__counter">
+        <div class="gallery__dots" id="gallery-dots"></div>
         <span id="gallery-current">1</span> / <span id="gallery-total">1</span>
       </div>
-    </div>
+      <div class="gallery__details" id="gallery-details" hidden></div>
+    </dialog>
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>

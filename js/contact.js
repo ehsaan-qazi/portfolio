@@ -143,7 +143,7 @@
       form.reset();
       setStartedAt();
       clearFieldErrors();
-      showStatus('success', 'Thanks — your message is on its way. I will get back to you within 1–2 business days.');
+      showStatus('success', 'Thanks for reaching out. Your message has been sent.');
     } catch (error) {
       const timedOut = error && error.name === 'AbortError';
       showStatus(

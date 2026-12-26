@@ -39,14 +39,14 @@
   root.className = 'chatbot';
   root.innerHTML = `
     <div class="chatbot__backdrop" data-chat-backdrop></div>
-    <section class="chatbot__panel" id="chatbotPanel" role="dialog" aria-modal="false"
+    <div class="chatbot__panel" id="chatbotPanel" role="dialog" aria-modal="false"
       aria-label="Portfolio assistant" aria-hidden="true">
       <header class="chatbot__header">
         <div class="chatbot__identity">
           <span class="chatbot__avatar" aria-hidden="true">EQ</span>
           <div>
             <h2 class="chatbot__title">Portfolio Assistant</h2>
-            <span class="chatbot__subtitle">Grounded in Ehsaan's work</span>
+            <span class="chatbot__subtitle">Ehsaan Qazi · AI assistant</span>
           </div>
         </div>
         <button type="button" class="chatbot__close" data-chat-close aria-label="Close chat">
@@ -62,9 +62,9 @@
           ${ICON_SEND}
         </button>
       </form>
-      <p class="chatbot__disclaimer">AI answers from verified portfolio data.</p>
-    </section>
-    <button type="button" class="chatbot__launcher" data-chat-launcher
+      <p class="chatbot__disclaimer">Answers are based on this portfolio.</p>
+    </div>
+    <button type="button" class="chatbot__launcher" aria-label="Ask about my work" data-chat-launcher
       aria-expanded="false" aria-controls="chatbotPanel">
       <span class="chatbot__launcher-icon" aria-hidden="true">${ICON_SPARKLES}</span>
       <span class="chatbot__launcher-text">Ask about my work</span>
@@ -98,7 +98,7 @@
 
     const text = document.createElement('p');
     text.className = 'chatbot__welcome-text';
-    text.textContent = "Hi — I'm Ehsaan's portfolio assistant. Ask about his projects, stack, or experience.";
+    text.textContent = "What would you like to know about Ehsaan’s work?";
     wrap.append(text);
 
     const chips = document.createElement('div');
@@ -187,14 +187,15 @@
   }
 
   function getRequestHistory() {
-    const trimmed = history.slice(-MAX_HISTORY);
+    const trimmed = history.slice(-MAX_HISTORY).map(({ role, content }) => ({ role, content: content.slice(0, MAX_INPUT) }));
+    while (trimmed.reduce((total, item) => total + item.content.length, 0) > 8000) trimmed.shift();
     while (trimmed.length && trimmed[0].role === 'assistant') trimmed.shift();
     return trimmed;
   }
 
   function friendlyError(error) {
     if (error && error.code === 'static') {
-      return "The assistant isn't available in this preview. On the deployed site it answers from Ehsaan's verified portfolio data. You can email";
+      return "The assistant is unavailable here. You can email";
     }
 
     if (error && error.code === 'network') {
@@ -282,6 +283,7 @@
     }
 
     history.push({ role: 'user', content: text });
+    if (history.length > MAX_HISTORY) history.splice(0, history.length - MAX_HISTORY);
     appendMessage('user', text);
 
     input.value = '';
@@ -294,6 +296,7 @@
     if (open === isOpen) return;
     isOpen = open;
 
+    if (!open) launcher.focus();
     panel.classList.toggle('is-open', open);
     panel.setAttribute('aria-hidden', open ? 'false' : 'true');
     backdrop.classList.toggle('is-visible', open);

@@ -1,10 +1,9 @@
-if (typeof gsap !== 'undefined' && gsap.registerPlugin) {
+if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && gsap.registerPlugin) {
     gsap.registerPlugin(ScrollTrigger);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    if (typeof gsap === 'undefined') {
-        console.warn('GSAP not loaded, animations disabled');
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
         makeContentVisible();
         return;
     }
@@ -272,7 +271,7 @@ function initHoverAnimations() {
 }
 
 function initSectionReveals() {
-    const sections = document.querySelectorAll('section:not(.hero)');
+    const sections = document.querySelectorAll('main > section:not(.hero)');
 
     sections.forEach(section => {
         const heading = section.querySelector('.section-heading');
@@ -318,7 +317,7 @@ function initAboutAnimation() {
 
     // Set initial states
     if (aboutHeading) gsap.set(aboutHeading, { opacity: 0, x: -40 });
-    if (aboutText) gsap.set(aboutText, { opacity: 0, x: 40 });
+    if (aboutText) gsap.set(aboutText, { opacity: 0, x: 16 });
 
     ScrollTrigger.create({
         trigger: '.about',

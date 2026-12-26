@@ -18,11 +18,15 @@ function initMobileMenu() {
     hamburger.setAttribute('aria-expanded', 'true');
     mobileNavOverlay.classList.add('open');
     mobileNavOverlay.setAttribute('aria-hidden', 'false');
+    document.querySelectorAll('body > :is(header, main, footer, .chatbot)').forEach(el => { el.inert = true; });
+    mobileNavClose?.focus({ preventScroll: true });
     document.body.style.overflow = 'hidden';
     if (window.lenis) window.lenis.stop();
   };
 
   const closeMobileNav = () => {
+    document.querySelectorAll('body > :is(header, main, footer, .chatbot)').forEach(el => { el.inert = false; });
+    hamburger.focus({ preventScroll: true });
     hamburger.classList.remove('is-active');
     hamburger.setAttribute('aria-expanded', 'false');
     mobileNavOverlay.classList.remove('open');
@@ -67,7 +71,7 @@ function initMobileMenu() {
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      if (window.innerWidth > 900 && mobileNavOverlay.classList.contains('open')) {
+      if (window.innerWidth > 1024 && mobileNavOverlay.classList.contains('open')) {
         closeMobileNav();
       }
     }, 100);
@@ -90,7 +94,7 @@ function initSmoothScroll() {
           duration: 1.2
         });
       } else if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
       }
     });
   });
@@ -98,7 +102,7 @@ function initSmoothScroll() {
 
 function initHeaderTheme() {
   const header = document.querySelector('.header');
-  const hero = document.querySelector('.hero, .case-hero');
+  const hero = document.querySelector('.hero, .case-hero, .contact');
   if (!header || !hero) return;
 
   const updateHeader = () => {
@@ -107,7 +111,7 @@ function initHeaderTheme() {
 
     header.classList.remove('header--transparent', 'header--light', 'header--dark');
 
-    if (scroll < 80) {
+    if (scroll < 12) {
       header.classList.add('header--transparent');
     } else if (scroll < heroBottom - 100) {
       header.classList.add('header--light');
@@ -133,7 +137,7 @@ function initProjectGallery() {
   const closeBtn = gallery?.querySelector('.gallery__close');
   const prevBtn = gallery?.querySelector('.gallery__nav--prev');
   const nextBtn = gallery?.querySelector('.gallery__nav--next');
-  const backdrop = gallery?.querySelector('.gallery__backdrop');
+
 
   if (!gallery || !track) return;
 
@@ -170,7 +174,8 @@ function initProjectGallery() {
           github: 'https://github.com/ehsaan-qazi/enigma'
         },
         images: [
-          { src: 'assets/images/enigma.png', alt: 'Enigma AI viva assessment platform' }
+          { src: 'assets/images/enigma.png', alt: 'Enigma AI viva assessment platform' },
+          { src: 'assets/images/enigma-mobile.png', alt: 'Enigma on mobile with paper upload and concept extraction' }
         ]
       },
       ustaadai: {
@@ -183,7 +188,8 @@ function initProjectGallery() {
           github: 'https://github.com/ehsaan-qazi/UstaadAi'
         },
         images: [
-          { src: 'assets/images/ustaadai.png', alt: 'UstaadAI bilingual service chat interface' }
+          { src: 'assets/images/ustaadai.png', alt: 'UstaadAI bilingual service chat interface' },
+          { src: 'assets/images/ustaadai-mobile.png', alt: 'UstaadAI mobile welcome and suggested service requests' }
         ]
       },
       unigo: {
@@ -205,7 +211,8 @@ function initProjectGallery() {
         contribution: 'Built the offline-first Electron + Node.js desktop application with SQLite schema, CRUD workflows, and automated financial reporting.',
         achievement: 'Self-contained desktop operations suite replacing manual market bookkeeping.',
         links: {
-          github: 'https://github.com/ehsaan-qazi/inventory-management-system-'
+          github: 'https://github.com/ehsaan-qazi/inventory-management-system-',
+          download: 'https://github.com/ehsaan-qazi/inventory-management-system-/releases/download/v3/Fish.Market.Inventory.Setup.3.0.0.exe'
         },
         images: [
           { src: 'assets/images/Dashboard.png', alt: 'AquaTrack Dashboard' },
@@ -253,10 +260,11 @@ function initProjectGallery() {
       if (links.caseStudy) actionItems.push(`<a href="${links.caseStudy}" class="gallery__details-link">Case Study</a>`);
       if (links.website) actionItems.push(`<a href="${links.website}" class="gallery__details-link" target="_blank" rel="noopener noreferrer">Live Site</a>`);
       if (links.app) actionItems.push(`<a href="${links.app}" class="gallery__details-link gallery__details-link--secondary" target="_blank" rel="noopener noreferrer">Open App</a>`);
+      if (links.download) actionItems.push(`<a href="${links.download}" class="gallery__details-link">Download for Windows (.exe)</a>`);
       if (links.github) actionItems.push(`<a href="${links.github}" class="gallery__details-link gallery__details-link--secondary" target="_blank" rel="noopener noreferrer">GitHub</a>`);
 
       detailsContainer.innerHTML = `
-      <h3 class="gallery__details-title">${project.title}</h3>
+      <h3 class="gallery__details-title" id="gallery-title">${project.title}</h3>
       <div class="gallery__details-grid">
         <div><span class="gallery__details-label">Problem</span>${project.problem || ''}</div>
         <div><span class="gallery__details-label">Contribution</span>${project.contribution || ''}</div>
@@ -276,44 +284,29 @@ function initProjectGallery() {
       currentIndex = 0;
       renderGallery();
       renderDetails(project);
-      gallery.classList.add('is-active');
-      gallery.setAttribute('aria-hidden', 'false');
+      gallery.showModal();
+      gallery.scrollTop = 0;
+      gallery.querySelector('.gallery__counter').hidden = images.length === 1;
+      prevBtn.hidden = nextBtn.hidden = images.length === 1;
       document.body.style.overflow = 'hidden';
       if (window.lenis) window.lenis.stop();
 
       // Animate in with GSAP
-      if (typeof gsap !== 'undefined') {
+      if (typeof gsap !== 'undefined' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         gsap.fromTo(gallery.querySelector('.gallery__container'),
           { scale: 0.9, opacity: 0 },
           { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(1.4)' }
         );
       }
 
-      // Focus close button for accessibility
-      setTimeout(() => closeBtn?.focus(), 100);
+      closeBtn.focus({ preventScroll: true });
     };
 
-    // Close gallery
-    const closeGallery = () => {
-      if (typeof gsap !== 'undefined') {
-        gsap.to(gallery.querySelector('.gallery__container'), {
-          scale: 0.9,
-          opacity: 0,
-          duration: 0.2,
-          ease: 'power2.in',
-          onComplete: finishClose
-        });
-      } else {
-        finishClose();
-      }
-    };
-
-    const finishClose = () => {
-      gallery.classList.remove('is-active');
-      gallery.setAttribute('aria-hidden', 'true');
+    const closeGallery = () => gallery.close();
+    gallery.addEventListener('close', () => {
       document.body.style.overflow = '';
-      if (window.lenis) window.lenis.start();
-    };
+      window.lenis?.start();
+    });
 
     // Render gallery content
     const renderGallery = () => {
@@ -348,17 +341,19 @@ function initProjectGallery() {
 
     // Update gallery state
     const updateGallery = () => {
-      const slideWidth = track.parentElement.offsetWidth;
+      const slideWidth = track.clientWidth;
       currentTranslate = -currentIndex * slideWidth;
       prevTranslate = currentTranslate;
-      track.style.transform = `translateX(${currentTranslate}px)`;
+      track.style.transform = `translateX(${-currentIndex * 100}%)`;
 
+      Array.from(track.children).forEach((slide, index) => { slide.inert = index !== currentIndex; });
       // Update counter
       currentSpan.textContent = currentIndex + 1;
 
       // Update dots
       dotsContainer.querySelectorAll('.gallery__dot').forEach((dot, i) => {
         dot.classList.toggle('is-active', i === currentIndex);
+        dot.setAttribute('aria-pressed', String(i === currentIndex));
       });
 
       // Update nav buttons
@@ -412,7 +407,12 @@ function initProjectGallery() {
     });
 
     closeBtn?.addEventListener('click', closeGallery);
-  backdrop?.addEventListener('click', closeGallery);
+    gallery.addEventListener('click', event => {
+      if (event.target !== gallery) return;
+      const rect = gallery.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) closeGallery();
+    });
   prevBtn?.addEventListener('click', prevSlide);
   nextBtn?.addEventListener('click', nextSlide);
 
@@ -420,6 +420,7 @@ function initProjectGallery() {
   track.addEventListener('touchstart', touchStart, { passive: true });
     track.addEventListener('touchmove', touchMove, { passive: true });
     track.addEventListener('touchend', touchEnd);
+    track.addEventListener('touchcancel', touchEnd);
 
     // Mouse events for desktop drag
     track.addEventListener('mousedown', touchStart);
@@ -429,12 +430,9 @@ function initProjectGallery() {
 
     // Keyboard navigation
     document.addEventListener('keydown', (e) => {
-      if (!gallery.classList.contains('is-active')) return;
+      if (!gallery.open) return;
 
       switch (e.key) {
-        case 'Escape':
-          closeGallery();
-          break;
         case 'ArrowLeft':
           prevSlide();
           break;
@@ -446,7 +444,7 @@ function initProjectGallery() {
 
     // Handle resize
     window.addEventListener('resize', () => {
-      if (gallery.classList.contains('is-active')) {
+      if (gallery.open) {
         updateGallery();
       }
     });

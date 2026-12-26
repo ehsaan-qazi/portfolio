@@ -1,3 +1,18 @@
+const screenshotLinks = document.querySelectorAll('.case-gallery__choices a');
+const screenshot = document.querySelector('.case-gallery__view');
+screenshotLinks.forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    screenshotLinks.forEach(item => item.removeAttribute('aria-current'));
+    link.setAttribute('aria-current', 'true');
+    screenshot.href = link.href;
+    const image = screenshot.querySelector('img');
+    image.alt = 'Tenaciti ' + link.textContent;
+    image.src = link.href;
+  });
+});
+
 /**
  * Vanilla JS port of Tenaciti's 6-scene interactive HeroDemo product simulation.
  * Scenes: Roadmap -> Topics -> Notes & Knowledge Graph -> Study Planner -> Goals -> Global Search
@@ -22,30 +37,33 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const SCENES = [
-    { id: 0, title: 'AI Syllabus Extraction & Roadmap', run: runSceneRoadmap },
-    { id: 1, title: 'Suggested Topics & Confidence Rating', run: runSceneTopics },
-    { id: 2, title: 'AI Smart Notes & Knowledge Graph', run: runSceneNotes },
-    { id: 3, title: 'AI Study Planner — Next Up', run: runSceneStudy },
-    { id: 4, title: 'Natural-Language Goal Creation', run: runSceneGoals },
-    { id: 5, title: 'Global Workspace Search', run: runSceneSearch }
+    { id: 0, title: 'Syllabus to roadmap', run: runSceneRoadmap },
+    { id: 1, title: 'Topic confidence', run: runSceneTopics },
+    { id: 2, title: 'Connected notes', run: runSceneNotes },
+    { id: 3, title: 'Study planner', run: runSceneStudy },
+    { id: 4, title: 'Study goals', run: runSceneGoals },
+    { id: 5, title: 'Search', run: runSceneSearch }
   ];
 
   host.innerHTML = `
     <div class="td-demo-container" role="region" aria-label="Tenaciti Interactive Product Simulation">
-      <div class="td-demo-title">Interactive Product Simulation</div>
       <div class="td-demo-card">
-        <button class="td-nav-arrow td-nav-arrow-left" id="td-prev" aria-label="Previous simulation slide">
+        <div class="td-controls">
+          <span class="td-demo-caption" id="td-caption"></span>
+          <button class="td-nav-arrow" id="td-pause" type="button"></button>
+          <button class="td-nav-arrow td-nav-arrow-left" id="td-prev" aria-label="Previous simulation slide">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
         <button class="td-nav-arrow td-nav-arrow-right" id="td-next" aria-label="Next simulation slide">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
+        </div>
         <div class="td-demo-body">
           <div class="td-scene-wrapper td-scene-active" id="td-stage"></div>
         </div>
         <div class="td-scene-tabs" id="td-dots"></div>
       </div>
-      <div class="td-demo-caption" id="td-caption"></div>
+
     </div>
   `;
 
@@ -55,43 +73,68 @@ document.addEventListener('DOMContentLoaded', () => {
   const prevBtn = document.getElementById('td-prev');
   const nextBtn = document.getElementById('td-next');
 
+  const pause = document.getElementById('td-pause');
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function updatePause() {
+    host.classList.toggle('is-paused', paused);
+    pause.textContent = paused ? 'Play' : 'Pause';
+    pause.setAttribute('aria-label', pause.textContent + ' product demo');
+  }
   let activeIndex = 0;
-  let timers = [];
+  const timers = new Set();
 
-  const clearTimers = () => {
-    timers.forEach(t => clearTimeout(t));
-    timers = [];
-  };
+  function schedule(timer) {
+    timer.started = performance.now();
+    timer.id = setTimeout(() => {
+      timers.delete(timer);
+      timer.fn();
+    }, timer.remaining);
+  }
 
-  const after = (ms, fn) => {
-    const id = setTimeout(fn, ms);
-    timers.push(id);
-  };
+  function after(remaining, fn) {
+    const timer = { remaining, fn };
+    timers.add(timer);
+    if (!paused) schedule(timer);
+  }
+
+  pause.addEventListener('click', () => {
+    paused = !paused;
+    for (const timer of timers) {
+      if (paused) {
+        clearTimeout(timer.id);
+        timer.remaining = Math.max(0, timer.remaining - (performance.now() - timer.started));
+      } else {
+        schedule(timer);
+      }
+    }
+    updatePause();
+  });
+  updatePause();
 
   const renderDots = () => {
+    const focused = dotsEl.contains(document.activeElement);
     dotsEl.innerHTML = '';
     SCENES.forEach((scene, i) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'td-scene-dot' + (i === activeIndex ? ' td-scene-dot-active' : '');
       btn.title = scene.title;
+      btn.setAttribute('aria-pressed', String(i === activeIndex));
       btn.setAttribute('aria-label', `Scene ${i + 1}: ${scene.title}`);
       btn.addEventListener('click', () => goTo(i));
       dotsEl.appendChild(btn);
     });
-    captionEl.textContent = `Interactive Simulation (${activeIndex + 1}/${SCENES.length}): ${SCENES[activeIndex].title}`;
+    if (focused) dotsEl.children[activeIndex].focus({ preventScroll: true });
+    captionEl.textContent = SCENES[activeIndex].title;
   };
 
   const goTo = (index) => {
-    clearTimers();
+    timers.forEach(timer => clearTimeout(timer.id));
+    timers.clear();
     activeIndex = (index + SCENES.length) % SCENES.length;
     renderDots();
-    stage.classList.remove('td-scene-active');
-    stage.innerHTML = '';
-    requestAnimationFrame(() => {
-      stage.classList.add('td-scene-active');
-      SCENES[activeIndex].run();
-    });
+    stage.scrollTop = 0;
+    SCENES[activeIndex].run();
   };
 
   prevBtn.addEventListener('click', () => goTo(activeIndex - 1));

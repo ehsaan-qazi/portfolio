@@ -203,7 +203,7 @@ module.exports = async function handler(req, res) {
   }
 
   const ip = getClientIp(req);
-  const limit = rateLimit(`contact:${ip}`, RATE_LIMIT.limit, RATE_LIMIT.windowMs);
+  const limit = await rateLimit(`contact:${ip}`, RATE_LIMIT.limit, RATE_LIMIT.windowMs);
 
   if (!limit.allowed) {
     sendJson(

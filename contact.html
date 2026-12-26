@@ -4,7 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact | Ehsaan Qazi</title>
-    <meta name="description" content="Get in touch with Ehsaan Qazi for SEO, Web Development, and App Development services.">
+    <link rel="canonical" href="https://ehsaan-qazi.github.io/portfolio/contact.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contact | Ehsaan Qazi">
+    <meta property="og:description" content="Contact Ehsaan Qazi about full-stack software, AI integration, web and mobile applications, or SEO.">
+    <meta property="og:url" content="https://ehsaan-qazi.github.io/portfolio/contact.html">
+    <meta property="og:image" content="https://ehsaan-qazi.github.io/portfolio/assets/images/ehsaan_opengraph_pic.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contact | Ehsaan Qazi">
+    <meta name="twitter:description" content="Contact Ehsaan Qazi about full-stack software, AI integration, web and mobile applications, or SEO.">
+    <meta name="twitter:image" content="https://ehsaan-qazi.github.io/portfolio/assets/images/ehsaan_opengraph_pic.png">
+    <meta name="description" content="Contact Ehsaan Qazi about full-stack software, AI integration, web and mobile applications, or SEO.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,35 +23,62 @@
     <!-- Use shared stylesheets for consistency -->
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/contact.css">
     <link rel="stylesheet" href="css/chatbot.css">
 </head>
 <body>
-    <header class="header">
-        <div class="header__backdrop"></div>
-        <div class="header__container">
-            <a href="index.html" class="header__brand">
-                <img src="assets/images/EQ-logo.png" alt="EQ Logo" class="header__logo" onerror="this.style.display='none'">
-                <span>Ehsaan Qazi</span>
-            </a>
-            <nav class="header__nav" aria-label="Main navigation">
-                <a href="index.html#about">About</a>
-                <a href="index.html#services">Services</a>
-                <a href="index.html#skills">Skills</a>
-                <a href="index.html#projects">Projects</a>
-                <a href="index.html#contact">Contact</a>
-            </nav>
-            <nav class="header__contact-link">
-                <a href="contact.html" class="active">Contact Me</a>
-            </nav>
-        </div>
-    </header>
+  <header class="header header--transparent">
+    <div class="header__container">
+      <a href="index.html" class="header__brand">
+        <img src="assets/images/EQ-Logo.png" alt="" class="header__logo" onerror="this.style.display='none'">
+        <span>Ehsaan Qazi</span>
+      </a>
 
-    <main class="contact">
+      <nav class="header__nav" aria-label="Main navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#experience">Achievements</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#certificates">Certificates</a>
+        <a href="index.html#services">Services</a>
+      </nav>
+
+      <button class="header__hamburger" aria-label="Toggle mobile navigation" aria-expanded="false">
+        <span class="header__hamburger-line"></span>
+        <span class="header__hamburger-line"></span>
+        <span class="header__hamburger-line"></span>
+      </button>
+
+      <nav class="header__contact-link">
+        <a href="contact.html" aria-current="page">Contact Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-nav-overlay" aria-hidden="true">
+    <div class="mobile-nav-sidebar">
+      <button class="mobile-nav-close-button" aria-label="Close navigation">&times;</button>
+      <nav class="mobile-nav-links" aria-label="Mobile navigation">
+        <a href="index.html#about" class="mobile-nav-link">About</a>
+        <a href="index.html#projects" class="mobile-nav-link">Projects</a>
+        <a href="index.html#skills" class="mobile-nav-link">Skills</a>
+        <a href="index.html#experience" class="mobile-nav-link">Achievements</a>
+        <a href="index.html#education" class="mobile-nav-link">Education</a>
+        <a href="index.html#certificates" class="mobile-nav-link">Certificates</a>
+        <a href="index.html#services" class="mobile-nav-link">Services</a>
+        <a href="contact.html" aria-current="page" class="mobile-nav-link mobile-nav-link--cta">Contact Me</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="contact">
         <div class="contact-content">
             <div class="contact-heading">
-                <span class="section-tag">Let's Connect</span>
-                <h1 class="contact-title">Ready to Hear Your Big Idea</h1>
+                <span class="section-tag">Let’s connect</span>
+                <h1 class="contact-title">Tell me about your project</h1>
             </div>
 
             <form class="contact-form" id="contactForm">
@@ -54,7 +91,7 @@
                 <div class="contact-form-wrapper">
                     <div class="contact-form-top">
                         <fieldset class="contact-checkbox">
-                            <legend class="contact-checkbox-heading">Choose your need</legend>
+                            <legend class="contact-checkbox-heading">What do you need?</legend>
                             <div class="contact-checkbox-wrapper">
                                 <div class="checkbox">
                                     <input name="needs" type="checkbox" id="fullstack-ai" class="checkbox-hidden" value="Full-Stack &amp; AI Development">
@@ -84,7 +121,7 @@
                         </fieldset>
 
                         <fieldset class="contact-radio">
-                            <legend class="contact-radio-heading">Project Budget (USD)</legend>
+                            <legend class="contact-radio-heading">Budget in USD</legend>
                             <ul class="contact-radio-wrapper">
                                 <li class="contact-radio-item">
                                     <input name="budget" type="radio" id="budget1" class="contact-radio-hidden" value="Under $100">
@@ -121,11 +158,11 @@
                         </div>
                         <div class="input">
                             <input name="email" id="email" type="email" class="input-content" placeholder=" " required maxlength="254" autocomplete="email">
-                            <label for="email" class="input-label">Your Email</label>
+                            <label for="email" class="input-label">Your email</label>
                         </div>
                         <div class="input">
                             <textarea name="description" id="description" class="input-content input-desc" placeholder=" " required minlength="10" maxlength="4000"></textarea>
-                            <label for="description" class="input-label">Tell Us About Your Project</label>
+                            <label for="description" class="input-label">Project details</label>
                         </div>
 
                         <div class="contact-status" id="contactStatus" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -133,7 +170,7 @@
                 </div>
 
                 <button type="submit" class="contact-cta" aria-label="Submit contact form">
-                    <span class="contact-cta-text">Submit</span>
+                    <span class="contact-cta-text">Send message</span>
                     <svg class="contact-cta-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 153 38" aria-hidden="true">
                         <path d="M3 16.5a2.5 2.5 0 000 5v-5zm148.768 4.268a2.5 2.5 0 000-3.536l-15.91-15.91a2.5 2.5 0 00-3.536 3.536L146.464 19l-14.142 14.142a2.5 2.5 0 003.536 3.536l15.91-15.91zM3 21.5h147v-5H3v5z"></path>
                     </svg>
@@ -146,23 +183,8 @@
         <p class="copyright">© 2026 Ehsaan Qazi. All rights reserved.</p>
     </footer>
 
+    <script src="js/main.js" defer></script>
     <script src="js/contact.js" defer></script>
     <script src="js/chatbot.js" defer></script>
-    <script>
-        const header = document.querySelector('.header');
-        
-        const updateHeader = () => {
-            if (window.scrollY < 80) {
-                header.classList.remove('header--light');
-                header.classList.add('header--transparent');
-            } else {
-                header.classList.remove('header--transparent');
-                header.classList.add('header--light');
-            }
-        };
-        
-        window.addEventListener('scroll', updateHeader);
-        updateHeader();
-    </script>
 </body>
 </html>

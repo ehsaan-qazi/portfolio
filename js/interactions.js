@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     initParallaxEffects();
     initProgressAnimations();
 });

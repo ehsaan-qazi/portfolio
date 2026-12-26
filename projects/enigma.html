@@ -5,6 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Enigma Case Study | Ehsaan Qazi</title>
+  <link rel="canonical" href="https://ehsaan-qazi.github.io/portfolio/projects/enigma.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Enigma Case Study | Ehsaan Qazi">
+  <meta property="og:description" content="Case study of Enigma — an AI-powered voice viva assessment platform built with Next.js, React, TypeScript, Supabase, Python, and FastAPI. 4th Place at Build with Google Hackathon.">
+  <meta property="og:url" content="https://ehsaan-qazi.github.io/portfolio/projects/enigma.html">
+  <meta property="og:image" content="https://ehsaan-qazi.github.io/portfolio/assets/images/enigma.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Enigma Case Study | Ehsaan Qazi">
+  <meta name="twitter:description" content="Case study of Enigma — an AI-powered voice viva assessment platform built with Next.js, React, TypeScript, Supabase, Python, and FastAPI. 4th Place at Build with Google Hackathon.">
+  <meta name="twitter:image" content="https://ehsaan-qazi.github.io/portfolio/assets/images/enigma.png">
   <meta name="description"
     content="Case study of Enigma — an AI-powered voice viva assessment platform built with Next.js, React, TypeScript, Supabase, Python, and FastAPI. 4th Place at Build with Google Hackathon.">
 
@@ -24,10 +34,10 @@
 </head>
 
 <body>
-  <header class="header">
+  <header class="header header--transparent">
     <div class="header__container">
       <a href="../index.html" class="header__brand">
-        <img src="../assets/images/EQ-logo.png" alt="EQ Logo" class="header__logo" onerror="this.style.display='none'">
+        <img src="../assets/images/EQ-Logo.png" alt="" class="header__logo" onerror="this.style.display='none'">
         <span>Ehsaan Qazi</span>
       </a>
 
@@ -38,6 +48,7 @@
         <a href="../index.html#experience">Achievements</a>
         <a href="../index.html#education">Education</a>
         <a href="../index.html#certificates">Certificates</a>
+        <a href="../index.html#services">Services</a>
       </nav>
 
       <button class="header__hamburger" aria-label="Toggle mobile navigation" aria-expanded="false">
@@ -52,6 +63,7 @@
     </div>
   </header>
 
+  <!-- Mobile Navigation Overlay -->
   <div class="mobile-nav-overlay" aria-hidden="true">
     <div class="mobile-nav-sidebar">
       <button class="mobile-nav-close-button" aria-label="Close navigation">&times;</button>
@@ -62,6 +74,7 @@
         <a href="../index.html#experience" class="mobile-nav-link">Achievements</a>
         <a href="../index.html#education" class="mobile-nav-link">Education</a>
         <a href="../index.html#certificates" class="mobile-nav-link">Certificates</a>
+        <a href="../index.html#services" class="mobile-nav-link">Services</a>
         <a href="../contact.html" class="mobile-nav-link mobile-nav-link--cta">Contact Me</a>
       </nav>
     </div>
@@ -69,137 +82,81 @@
 
   <main>
     <section class="case-hero">
-      <div class="case-hero__container">
+      <div class="container case-hero__container">
         <div>
-          <a href="../index.html#projects" class="case-hero__back">← Back to Featured Projects</a>
-          <div><span class="case-hero__badge">02 · Hackathon Project · 4th Place</span></div>
+          <a class="case-hero__back" href="../index.html#projects">← Projects</a>
+          <span class="case-hero__index">Case study 02</span>
           <h1 class="case-hero__title">Enigma</h1>
-          <p class="case-hero__subtitle">
-            An AI-powered student understanding and voice viva assessment platform designed to evaluate whether students can explain, defend, and apply concepts from their own submitted academic work.
-          </p>
-          <div class="project-card__tags">
-            <span class="project-card__tag">Next.js</span>
-            <span class="project-card__tag">React</span>
-            <span class="project-card__tag">TypeScript</span>
-            <span class="project-card__tag">Supabase</span>
-            <span class="project-card__tag">Python</span>
-            <span class="project-card__tag">FastAPI</span>
-          </div>
+          <p class="case-hero__subtitle">A voice-based oral exam that asks students to explain their own papers, follows up on their answers and shows where their understanding breaks down.</p>
           <div class="case-hero__actions">
-            <a href="https://enigma-sigma-two.vercel.app/" class="project-card__link" target="_blank" rel="noopener noreferrer">Live Demo</a>
-            <a href="https://github.com/ehsaan-qazi/enigma" class="project-card__link project-card__link--secondary" target="_blank" rel="noopener noreferrer">Source Code</a>
-            <a href="../assets/certificates/build-with-google-hackathon.pdf" class="project-card__link project-card__link--secondary" target="_blank" rel="noopener noreferrer">Hackathon Certificate</a>
+            <a href="https://enigma-sigma-two.vercel.app/" class="project-card__link" target="_blank" rel="noopener noreferrer">Live demo</a>
+            <a href="https://github.com/ehsaan-qazi/enigma" class="project-card__link project-card__link--secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
-
-        <div class="case-hero__media">
-          <img src="../assets/images/enigma.png" alt="Enigma AI voice viva assessment platform">
-        </div>
+        <a class="case-hero__media" href="https://enigma-sigma-two.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the Enigma demo">
+          <img src="../assets/images/enigma.png" alt="Enigma on desktop">
+          <img src="../assets/images/enigma-mobile.png" alt="Enigma on mobile">
+        </a>
       </div>
     </section>
 
     <section class="case-section">
-      <div class="container">
-        <div class="section-tag">Overview</div>
-        <h2 class="section-heading">Problem &amp; Core Objective</h2>
-
-        <div class="case-grid">
-          <article class="case-card">
-            <h3 class="case-card__title">The Problem</h3>
-            <p class="case-card__text">
-              Written assignments and static exams often grade polished output without verifying actual conceptual comprehension—while manual one-on-one viva examinations are hard to scale consistently across large classes.
-            </p>
-          </article>
-
-          <article class="case-card">
-            <h3 class="case-card__title">Evaluate Understanding, Not Authorship</h3>
-            <p class="case-card__text">
-              Rather than relying on unreliable AI-detection heuristics, Enigma parses the student's submitted document, extracts key claims and methodologies, runs an adaptive voice-based viva with probing follow-ups, and produces a diagnostic report mapping strengths and misconceptions.
-            </p>
-          </article>
+      <div class="container case-split">
+        <div>
+          <span class="section-tag">Overview</span>
+          <h2 class="section-heading">Can you explain your paper?</h2>
+        </div>
+        <div class="case-copy">
+          <p>A polished submission tells an examiner very little about how a student made a decision. A one-to-one oral exam can reveal that reasoning, but running one for every student takes time.</p>
+          <p>I worked with Team ENIGMA to separate the exam interface from the AI service. The browser handles the conversation while the service uses the student’s own claims to choose the next question.</p>
         </div>
       </div>
     </section>
 
     <section class="case-island">
       <div class="container">
-        <div class="section-tag">System Design</div>
-        <h2 class="section-heading">Modular Architecture</h2>
-
+        <span class="section-tag">System design</span>
+        <h2 class="section-heading">Inside Enigma</h2>
         <div class="case-architecture">
-          <div class="case-arch-node">
-            <div class="case-arch-node__layer">Web Frontend</div>
-            <div class="case-arch-node__tech">Next.js + React + TypeScript</div>
-            <p class="case-arch-node__desc">
-              Handles academic document upload, live browser voice viva sessions, adaptive question progression, and diagnostic mastery reports.
-            </p>
-          </div>
-
-          <div class="case-arch-node">
-            <div class="case-arch-node__layer">Application Backend</div>
-            <div class="case-arch-node__tech">Next.js Route Handlers</div>
-            <p class="case-arch-node__desc">
-              Modular monolith coordinating submission workflows, session orchestration, and secure communication with the independent AI service.
-            </p>
-          </div>
-
-          <div class="case-arch-node">
-            <div class="case-arch-node__layer">Database &amp; Storage</div>
-            <div class="case-arch-node__tech">Supabase</div>
-            <p class="case-arch-node__desc">
-              Stores uploaded academic papers, extracted concept maps, viva transcripts, and per-concept evaluation diagnostics.
-            </p>
-          </div>
-
-          <div class="case-arch-node">
-            <div class="case-arch-node__layer">AI Service</div>
-            <div class="case-arch-node__tech">Python + FastAPI</div>
-            <p class="case-arch-node__desc">
-              Dedicated AI microservice performing concept extraction, tailored question generation, adaptive follow-up probing, and misconception identification.
-            </p>
-          </div>
-        </div>
-
-        <div class="case-gallery-grid">
-          <figure class="case-gallery-item">
-            <img src="../assets/images/enigma.png" alt="Enigma landing page and viva workflow" loading="lazy">
-            <figcaption>Enigma platform overview: Concept Extraction, Interactive Voice Viva, and Diagnostic Reports.</figcaption>
-          </figure>
-          <figure class="case-gallery-item">
-            <div class="certificate-card__placeholder" style="aspect-ratio: 16 / 9;">
-              <span class="certificate-card__placeholder-badge">Build with Google Hackathon · CUI Tech Fest FA'26</span>
-              <span class="certificate-card__placeholder-title">4th Place — Team ENIGMA (40+ Teams, 7+ Universities)</span>
-            </div>
-            <figcaption>Recognized by GDGoC COMSATS University Islamabad (<a href="../assets/certificates/build-with-google-hackathon.pdf" target="_blank" rel="noopener noreferrer" style="color: var(--color-accent); font-weight: 600;">View Certificate PDF</a>).</figcaption>
-          </figure>
+          <article>
+            <span>Interface</span>
+            <h3>Next.js &amp; TypeScript</h3>
+            <p>Students upload a paper, answer questions aloud in the browser and review a report in the same React application.</p>
+          </article>
+          <article>
+            <span>Session management</span>
+            <h3>Next.js Route Handlers</h3>
+            <p>Route handlers track each submission and pass the current answer and exam context to the AI service.</p>
+          </article>
+          <article>
+            <span>Data &amp; storage</span>
+            <h3>Supabase</h3>
+            <p>Each paper stays linked to its concepts, exam transcript and scores so the report can point back to specific answers.</p>
+          </article>
+          <article>
+            <span>AI service</span>
+            <h3>Python &amp; FastAPI</h3>
+            <p>A separate service identifies the claims in a paper, generates questions and chooses when to probe an unclear answer.</p>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="case-section">
-      <div class="container">
-        <div class="section-tag">Assessment Flow</div>
-        <h2 class="section-heading">How Enigma Works</h2>
-
-        <div class="case-grid">
-          <article class="case-card">
-            <h3 class="case-card__title">Personalized Questioning From Student Work</h3>
-            <ul class="case-card__list">
-              <li>Extracts core claims, methodologies, and technical decisions directly from the submitted thesis, report, or assignment instead of static question banks.</li>
-              <li>Dynamically probes unclear responses with follow-up questions and unfamiliar scenarios to test true transfer of understanding.</li>
-            </ul>
-          </article>
-
-          <article class="case-card">
-            <h3 class="case-card__title">Hackathon Outcome &amp; Recognition</h3>
-            <ul class="case-card__list">
-              <li>Built and pitched with Team ENIGMA during the Build with Google Hackathon (aligned with UN SDGs) at COMSATS University Islamabad.</li>
-              <li>Placed 4th overall among 40+ participating teams across 7+ universities.</li>
-            </ul>
-          </article>
+      <div class="container case-split">
+        <div>
+          <span class="section-tag">Build with Google</span>
+          <h2 class="section-heading">Fourth place at COMSATS</h2>
+          <p>Our team presented Enigma at the Build with Google Hackathon during CUI Tech Fest FA’26 in Islamabad. We placed fourth among more than 40 teams from seven or more universities.</p>
+          <a class="case-proof" href="../assets/certificates/build-with-google-hackathon.pdf" target="_blank" rel="noopener noreferrer">Participation certificate (PDF) ↗</a>
         </div>
+        <img src="../assets/certificates/build-with-google-hackathon.webp" loading="lazy" alt="Team ENIGMA participation certificate from Google Developer Groups on Campus, COMSATS University Islamabad">
       </div>
     </section>
+
+    <nav class="container" aria-label="More work">
+      <a class="case-next" href="tenaciti.html"><span>Next case study</span> Tenaciti <span aria-hidden="true">↗</span></a>
+    </nav>
   </main>
 
   <footer id="contact" class="footer">

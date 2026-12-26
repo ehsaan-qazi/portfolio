@@ -23,7 +23,8 @@ function buildKnowledgeBase(data) {
   return {
     profile: data.profile,
     projects: (data.projects || []).map((project) => {
-      const { images, ...rest } = project;
+      const { images, engineeringDetails, ...rest } = project;
+      if (engineeringDetails) rest.contribution = engineeringDetails;
       return rest;
     }),
     skills: data.skills,
@@ -177,7 +178,7 @@ module.exports = async function handler(req, res) {
   }
 
   const ip = getClientIp(req);
-  const limit = rateLimit(`chat:${ip}`, RATE_LIMIT.limit, RATE_LIMIT.windowMs);
+  const limit = await rateLimit(`chat:${ip}`, RATE_LIMIT.limit, RATE_LIMIT.windowMs);
 
   if (!limit.allowed) {
     sendJson(
