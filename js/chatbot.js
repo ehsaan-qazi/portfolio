@@ -18,58 +18,59 @@
     'What is his experience with AI?'
   ];
 
-  const ICON_SPARKLES = `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3z"></path>
-      <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"></path>
-    </svg>`;
+  function lineIcon(paths) {
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  }
 
-  const ICON_SEND = `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M22 2L11 13"></path>
-      <path d="M22 2l-7 20-4-9-9-4 20-7z"></path>
+  // Shared by the launcher, header and conversation.
+  const ICON_ASSISTANT = `
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M16 2.5C8 2.5 2 8 2 15.5c0 3.3 1.2 6.2 3.4 8.6l-1 4.4a1 1 0 0 0 1.4 1.1l5.4-1.9c1.5.5 3.1.8 4.8.8 8 0 14-5.5 14-13s-6-13-14-13Zm0 4.5c-1.2 5.6-2.9 7.3-8.5 8.5C13.1 16.7 14.8 18.4 16 24c1.2-5.6 2.9-7.3 8.5-8.5C18.9 14.3 17.2 12.6 16 7Z"/>
     </svg>`;
+  const ICON_USER = lineIcon('<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 6 0 0 1 15 0"/>');
+  const ICON_SEND = lineIcon('<path d="m21 3-7 18-3.3-7.7L3 10l18-7Zm0 0L10.7 13.3"/>');
+  const ICON_CLOSE = lineIcon('<path d="m5 5 14 14M5 19 19 5"/>');
+  const ICON_MAIL = lineIcon('<rect x="2" y="4.5" width="20" height="15" rx="4"/><path d="m3 7 7.8 5.7a2 2 0 0 0 2.4 0L21 7"/>');
+  const ICON_PROMPT = lineIcon('<path d="M5 19 18 6M6 6h12v12"/>');
 
-  const ICON_CLOSE = `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M18 6L6 18M6 6l12 12"></path>
-    </svg>`;
+  function avatar(role) {
+    return `<span class="chatbot__avatar chatbot__avatar--${role}" aria-hidden="true">
+      ${role === 'user' ? ICON_USER : ICON_ASSISTANT}
+    </span>`;
+  }
 
   const root = document.createElement('div');
   root.className = 'chatbot';
   root.innerHTML = `
     <div class="chatbot__backdrop" data-chat-backdrop></div>
     <div class="chatbot__panel" id="chatbotPanel" role="dialog" aria-modal="false"
-      aria-label="Portfolio assistant" aria-hidden="true">
+      aria-label="Portfolio assistant" aria-hidden="true" inert>
       <header class="chatbot__header">
+        ${avatar('assistant')}
         <div class="chatbot__identity">
-          <span class="chatbot__avatar" aria-hidden="true">EQ</span>
-          <div>
-            <h2 class="chatbot__title">Portfolio Assistant</h2>
-            <span class="chatbot__subtitle">Ehsaan Qazi · AI assistant</span>
-          </div>
+          <h2 class="chatbot__title">Ehsaan’s AI Assistant</h2>
+          <span class="chatbot__subtitle">Answers based on this portfolio</span>
         </div>
         <button type="button" class="chatbot__close" data-chat-close aria-label="Close chat">
           ${ICON_CLOSE}
         </button>
       </header>
-      <div class="chatbot__messages" id="chatbotMessages" aria-live="polite" aria-relevant="additions text"></div>
+      <div class="chatbot__messages" id="chatbotMessages" role="log" aria-label="Conversation" tabindex="0"></div>
       <form class="chatbot__composer" data-chat-form>
         <label class="chatbot__sr" for="chatbotInput">Ask a question about Ehsaan's work</label>
         <textarea class="chatbot__input" id="chatbotInput" rows="1" maxlength="${MAX_INPUT}"
-          placeholder="Ask about projects, stack, experience…"></textarea>
+          placeholder="Ask about Ehsaan’s work…"></textarea>
+        <a class="chatbot__email" href="mailto:${EMAIL}">${ICON_MAIL} Email Ehsaan</a>
         <button type="submit" class="chatbot__send" data-chat-send aria-label="Send message" disabled>
           ${ICON_SEND}
         </button>
       </form>
-      <p class="chatbot__disclaimer">Answers are based on this portfolio.</p>
     </div>
     <button type="button" class="chatbot__launcher" aria-label="Ask about my work" data-chat-launcher
       aria-expanded="false" aria-controls="chatbotPanel">
-      <span class="chatbot__launcher-icon" aria-hidden="true">${ICON_SPARKLES}</span>
+      <span class="chatbot__launcher-icon">${ICON_ASSISTANT}</span>
+      <span class="chatbot__launcher-close">${ICON_CLOSE}</span>
       <span class="chatbot__launcher-text">Ask about my work</span>
     </button>
   `;
@@ -86,23 +87,41 @@
   const sendBtn = root.querySelector('[data-chat-send]');
 
   const history = [];
+  const clock = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
   let isSending = false;
   let isOpen = false;
 
-  function scrollToBottom() {
+  function showMessage(wrap) {
+    messagesEl.append(wrap);
     requestAnimationFrame(() => {
-      messagesEl.scrollTop = messagesEl.scrollHeight;
+      // Keep the beginning of a long reply visible.
+      messagesEl.scrollTop = wrap.offsetTop - messagesEl.offsetTop - 12;
     });
   }
 
-  function renderWelcome() {
+  function createMessage(role) {
+    const now = new Date();
     const wrap = document.createElement('div');
-    wrap.className = 'chatbot__welcome';
+    wrap.className = `chatbot__msg chatbot__msg--${role}`;
+    wrap.innerHTML = `
+      ${avatar(role)}
+      <div class="chatbot__meta">
+        ${role === 'user' ? 'You' : 'Assistant'}
+        <time datetime="${now.toISOString()}">${clock.format(now)}</time>
+      </div>
+      <div class="chatbot__bubble"></div>`;
+    return wrap;
+  }
 
-    const text = document.createElement('p');
-    text.className = 'chatbot__welcome-text';
-    text.textContent = "What would you like to know about Ehsaan’s work?";
-    wrap.append(text);
+  function appendMessage(role, text) {
+    const wrap = createMessage(role);
+    wrap.querySelector('.chatbot__bubble').textContent = text;
+    showMessage(wrap);
+  }
+
+  function renderWelcome() {
+    const wrap = createMessage('assistant');
+    wrap.querySelector('.chatbot__bubble').textContent = 'Hi! What would you like to know about Ehsaan’s work?';
 
     const chips = document.createElement('div');
     chips.className = 'chatbot__chips';
@@ -111,7 +130,8 @@
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'chatbot__chip';
-      chip.textContent = prompt;
+      chip.innerHTML = ICON_PROMPT;
+      chip.prepend(prompt);
       chip.addEventListener('click', () => {
         if (isSending) return;
         input.value = prompt;
@@ -126,18 +146,10 @@
     messagesEl.append(wrap);
   }
 
-  function appendMessage(role, text) {
-    const bubble = document.createElement('div');
-    bubble.className = `chatbot__msg chatbot__msg--${role}`;
-    bubble.textContent = text;
-    messagesEl.append(bubble);
-    scrollToBottom();
-    return bubble;
-  }
-
   function appendError(text, options) {
-    const bubble = document.createElement('div');
-    bubble.className = 'chatbot__msg chatbot__msg--assistant chatbot__msg--error';
+    const wrap = createMessage('assistant');
+    const bubble = wrap.querySelector('.chatbot__bubble');
+    bubble.classList.add('chatbot__bubble--error');
 
     const paragraph = document.createElement('span');
     paragraph.textContent = text;
@@ -159,25 +171,25 @@
       retry.textContent = 'Try again';
       retry.addEventListener('click', () => {
         if (isSending) return;
-        bubble.remove();
+        wrap.remove();
+        input.focus({ preventScroll: true });
         requestReply();
       });
       bubble.append(document.createElement('br'), retry);
     }
 
-    messagesEl.append(bubble);
-    scrollToBottom();
+    showMessage(wrap);
   }
 
   function appendTyping() {
-    const typing = document.createElement('div');
-    typing.className = 'chatbot__typing';
+    const wrap = createMessage('assistant');
+    const typing = wrap.querySelector('.chatbot__bubble');
+    typing.classList.add('chatbot__typing');
     typing.setAttribute('role', 'status');
     typing.setAttribute('aria-label', 'Assistant is typing');
     typing.innerHTML = '<span></span><span></span><span></span>';
-    messagesEl.append(typing);
-    scrollToBottom();
-    return typing;
+    showMessage(wrap);
+    return wrap;
   }
 
   function updateSendState() {
@@ -285,6 +297,7 @@
       return;
     }
 
+    messagesEl.querySelector('.chatbot__retry')?.remove();
     history.push({ role: 'user', content: text });
     if (history.length > MAX_HISTORY) history.splice(0, history.length - MAX_HISTORY);
     appendMessage('user', text);
@@ -295,47 +308,59 @@
     requestReply();
   }
 
+  // On mobile, the on-screen keyboard can cover part of the layout viewport.
+  function fitViewport() {
+    panel.setAttribute('aria-modal', String(backdrop.offsetWidth > 0));
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    root.style.setProperty('--chat-height', `${viewport.height}px`);
+    root.style.setProperty('--chat-bottom', `${Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop)}px`);
+  }
+
   function setOpen(open) {
     if (open === isOpen) return;
     isOpen = open;
 
-    if (!open) launcher.focus();
+    launcher.setAttribute('aria-expanded', open ? 'true' : 'false');
+    launcher.setAttribute('aria-label', open ? 'Close chat' : 'Ask about my work');
+    if (!open) launcher.focus({ preventScroll: true });
+    panel.inert = !open;
     panel.classList.toggle('is-open', open);
     panel.setAttribute('aria-hidden', open ? 'false' : 'true');
     backdrop.classList.toggle('is-visible', open);
-    launcher.setAttribute('aria-expanded', open ? 'true' : 'false');
     document.body.classList.toggle('chatbot-open', open);
 
     if (open) {
-      try {
-        panel.inert = false;
-      } catch {
-        /* inert is not supported everywhere */
-      }
-      setTimeout(() => input.focus(), 60);
-      const hasConversation = messagesEl.querySelector('.chatbot__msg, .chatbot__typing');
-      if (hasConversation) scrollToBottom();
+      fitViewport();
+      window.visualViewport?.addEventListener('resize', fitViewport);
+      window.visualViewport?.addEventListener('scroll', fitViewport);
+      if (!messagesEl.childElementCount) renderWelcome();
+      if (window.matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
+      else closeBtn.focus({ preventScroll: true });
     } else {
-      try {
-        panel.inert = true;
-      } catch {
-        /* ignore */
-      }
-      launcher.focus();
+      window.visualViewport?.removeEventListener('resize', fitViewport);
+      window.visualViewport?.removeEventListener('scroll', fitViewport);
     }
-  }
-
-  renderWelcome();
-  try {
-    panel.inert = true;
-  } catch {
-    /* ignore */
   }
 
   launcher.addEventListener('click', () => setOpen(!isOpen));
   closeBtn.addEventListener('click', () => setOpen(false));
   backdrop.addEventListener('click', () => setOpen(false));
   form.addEventListener('submit', submitMessage);
+
+  // Keep keyboard navigation inside the panel while the backdrop covers the page.
+  panel.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab' || panel.getAttribute('aria-modal') !== 'true') return;
+    const controls = panel.querySelectorAll('button:enabled, textarea, a[href]');
+    const last = Array.from(controls).reverse().find(control => control.offsetWidth);
+    if (event.shiftKey && event.target === closeBtn) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && event.target === last) {
+      event.preventDefault();
+      closeBtn.focus();
+    }
+  });
 
   input.addEventListener('input', () => {
     autoGrow();
