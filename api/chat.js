@@ -10,9 +10,11 @@ const {
   sendJson
 } = require('../lib/api-utils');
 
-const GROQ_KEY = process.env.GROQ_API_KEY || process.env.LLM_API_KEY || '';
-const GROQ_MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+const GROQ_KEY = process.env.GROQ_API_KEY?.trim() || process.env.LLM_API_KEY?.trim();
+const DEFAULT_MODEL = 'openai/gpt-oss-20b';
+const GROQ_MODEL = process.env.GROQ_MODEL?.trim() || DEFAULT_MODEL;
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
+const PAGES_ORIGIN = 'https://ehsaan-qazi.github.io';
 
 const MAX_MESSAGES = 10;
 const MAX_MESSAGE_CHARS = 1000;
@@ -98,23 +100,38 @@ async function askGroq(messages) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 20000);
 
-  let response;
-
-  try {
-    response = await fetch(GROQ_URL, {
+  async function requestCompletion(model) {
+    const response = await fetch(GROQ_URL, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${GROQ_KEY}`,
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        model: GROQ_MODEL,
+        model,
         temperature: 0.3,
-        max_tokens: 400,
+        max_completion_tokens: 700,
+        ...(model.startsWith('openai/gpt-oss-') && {
+          reasoning_effort: 'low',
+          include_reasoning: false
+        }),
         messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages]
       }),
       signal: controller.signal
     });
+    const data = await response.json().catch(() => null);
+    return { response, data };
+  }
+
+  let result;
+  try {
+    result = await requestCompletion(GROQ_MODEL);
+    // Older deployments may still pin the former default. Respect other model choices.
+    if (GROQ_MODEL === 'llama-3.3-70b-versatile' && !result.response.ok &&
+        ['model_not_found', 'model_decommissioned'].includes(result.data?.error?.code)) {
+      console.warn('[chat] Previous Groq model unavailable. Using', DEFAULT_MODEL);
+      result = await requestCompletion(DEFAULT_MODEL);
+    }
   } catch (error) {
     const timedOut = error && error.name === 'AbortError';
     console.error('[chat] Groq request failed:', timedOut ? 'timeout' : error.message);
@@ -123,9 +140,9 @@ async function askGroq(messages) {
     clearTimeout(timer);
   }
 
+  const { response, data } = result;
   if (!response.ok) {
-    const detail = await response.text().catch(() => '');
-    console.error('[chat] Groq rejected the request:', response.status, detail.slice(0, 500));
+    console.error('[chat] Groq rejected the request:', response.status, data?.error?.code || 'unknown');
 
     if (response.status === 429) {
       throw httpError(503, 'The assistant is busy right now. Please try again in a moment.');
@@ -134,14 +151,8 @@ async function askGroq(messages) {
     throw httpError(502, 'The assistant is unavailable right now. Please try again.');
   }
 
-  const data = await response.json().catch(() => null);
-  const reply = data
-    && data.choices
-    && data.choices[0]
-    && data.choices[0].message
-    && typeof data.choices[0].message.content === 'string'
-    ? data.choices[0].message.content.trim()
-    : '';
+  const content = data?.choices?.[0]?.message?.content;
+  const reply = typeof content === 'string' ? content.trim() : '';
 
   if (!reply) {
     throw httpError(502, 'The assistant returned an empty answer. Please try again.');
@@ -151,6 +162,19 @@ async function askGroq(messages) {
 }
 
 module.exports = async function handler(req, res) {
+  // GitHub Pages serves the static portfolio, while Vercel runs this function.
+  res.setHeader('Vary', 'Origin');
+  if (req.headers?.origin === PAGES_ORIGIN) {
+    res.setHeader('Access-Control-Allow-Origin', PAGES_ORIGIN);
+    if (req.method === 'OPTIONS') {
+      res.setHeader('Access-Control-Allow-Methods', 'POST');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      res.statusCode = 204;
+      res.end();
+      return;
+    }
+  }
+
   if (req.method !== 'POST') {
     methodNotAllowed(res, ['POST']);
     return;

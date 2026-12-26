@@ -5,6 +5,9 @@
   window.__portfolioChatbotLoaded = true;
 
   const EMAIL = 'ehsaanbusinesshandle@gmail.com';
+  const CHAT_URL = window.location.origin === 'https://ehsaan-qazi.github.io'
+    ? 'https://ehsaan-portfolio-inky.vercel.app/api/chat'
+    : '/api/chat';
   const MAX_INPUT = 1000;
   const MAX_HISTORY = 10;
 
@@ -225,7 +228,7 @@
     const timer = setTimeout(() => controller.abort(), 35000);
 
     try {
-      const response = await fetch('/api/chat', {
+      const response = await fetch(CHAT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: requestHistory }),
