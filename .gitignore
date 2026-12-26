@@ -5,4 +5,10 @@
 node_modules/
 .DS_Store
 Thumbs.db
-prompt.txt
+
+# Local portfolio notes and working plans
+/prompt.txt
+/conversation.txt
+/implementation.md
+/implementation_plan.md
+/content_plan.md
